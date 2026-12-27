@@ -119,7 +119,8 @@ class BillingManager(
 ) : PurchasesUpdatedListener {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val productDetailsMap = mutableMapOf<String, ProductDetails>()
-    private val observedPurchases = mutableListOf<Purchase>()
+    private val subsPurchases = mutableListOf<Purchase>()
+    private val inAppPurchases = mutableListOf<Purchase>()
 
     private val _state = MutableStateFlow(BillingUiState())
     val state: StateFlow<BillingUiState> = _state.asStateFlow()
@@ -168,10 +169,21 @@ class BillingManager(
             connectAndReconcile()
             return
         }
-        observedPurchases.clear()
-        queryPurchasesForType(BillingClient.ProductType.SUBS) {
-            queryPurchasesForType(BillingClient.ProductType.INAPP) {
-                applyResolvedPurchases()
+        queryPurchasesForType(BillingClient.ProductType.SUBS) { subsOk, subsList ->
+            queryPurchasesForType(BillingClient.ProductType.INAPP) { inAppOk, inAppList ->
+                if (subsOk) {
+                    subsPurchases.clear()
+                    subsPurchases.addAll(subsList)
+                }
+                if (inAppOk) {
+                    inAppPurchases.clear()
+                    inAppPurchases.addAll(inAppList)
+                }
+                if (subsOk && inAppOk) {
+                    applyResolvedPurchases(persistFreeState = true)
+                } else if (subsOk || inAppOk) {
+                    applyResolvedPurchases(persistFreeState = false)
+                }
             }
         }
     }
@@ -195,9 +207,11 @@ class BillingManager(
             .setProductDetails(details)
         if (details.productType == BillingClient.ProductType.SUBS) {
             val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
-            if (offerToken != null) {
-                productParamsBuilder.setOfferToken(offerToken)
+            if (offerToken == null) {
+                _state.update { it.copy(statusMessage = "Subscription offer unavailable right now.") }
+                return
             }
+            productParamsBuilder.setOfferToken(offerToken)
         }
         val flowParams = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
@@ -270,27 +284,35 @@ class BillingManager(
         }
     }
 
-    private fun queryPurchasesForType(productType: String, onComplete: () -> Unit) {
+    private fun queryPurchasesForType(
+        productType: String,
+        onComplete: (Boolean, List<Purchase>) -> Unit,
+    ) {
         val params = QueryPurchasesParams.newBuilder()
             .setProductType(productType)
             .build()
         billingClient.queryPurchasesAsync(params) { result, purchases ->
-            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                observedPurchases.addAll(purchases)
-            }
-            onComplete()
+            onComplete(result.responseCode == BillingClient.BillingResponseCode.OK, purchases)
         }
     }
 
     private fun handlePurchasesBatch(purchases: List<Purchase>) {
-        observedPurchases.clear()
-        observedPurchases.addAll(purchases)
-        applyResolvedPurchases()
+        purchases.forEach { purchase ->
+            if (purchase.products.any { it in BillingProducts.subscriptionIds }) {
+                subsPurchases.removeAll { it.purchaseToken == purchase.purchaseToken }
+                subsPurchases.add(purchase)
+            } else {
+                inAppPurchases.removeAll { it.purchaseToken == purchase.purchaseToken }
+                inAppPurchases.add(purchase)
+            }
+        }
+        applyResolvedPurchases(persistFreeState = false)
     }
 
-    private fun applyResolvedPurchases() {
-        val resolved = PurchaseStateResolver.resolveEntitlement(observedPurchases)
-        observedPurchases
+    private fun applyResolvedPurchases(persistFreeState: Boolean) {
+        val combined = subsPurchases + inAppPurchases
+        val resolved = PurchaseStateResolver.resolveEntitlement(combined)
+        combined
             .filter { it.purchaseState == Purchase.PurchaseState.PURCHASED && !it.isAcknowledged }
             .forEach { purchase ->
                 val ackParams = AcknowledgePurchaseParams.newBuilder()
@@ -300,8 +322,10 @@ class BillingManager(
             }
 
         val ownsPro = resolved == BillingEntitlementState.PRO_ACTIVE
-        scope.launch {
-            preferencesDataStore.setBillingOwnedPro(ownsPro)
+        if (ownsPro || persistFreeState) {
+            scope.launch {
+                preferencesDataStore.setBillingOwnedPro(ownsPro)
+            }
         }
         val notice = when (resolved) {
             BillingEntitlementState.PRO_ACTIVE -> "QuantSprint Pro active via Google Play."

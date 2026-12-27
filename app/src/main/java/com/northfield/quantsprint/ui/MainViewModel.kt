@@ -39,6 +39,7 @@ import com.northfield.quantsprint.domain.model.OperationBucket
 import com.northfield.quantsprint.domain.model.QuestionAttempt
 import com.northfield.quantsprint.domain.model.SprintSummary
 import com.northfield.quantsprint.widget.QuantSprintWidget
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -51,6 +52,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.UUID
 
 enum class WorkspaceTab(val route: String) {
@@ -154,7 +156,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         fermiFlow,
         labFlow,
     ) { tab, base, arena, fermi, lab ->
-        adaptiveScores = base.prefs.adaptiveScores.toMutableMap()
         val streak = DiagnosticsAnalyzer.computeDailyStreak(base.sessions.map { it.timestampEpochMs })
         val best60 = base.sessions.filter { it.durationSeconds == 60 }.maxOfOrNull { it.score }
             ?: base.sessions.maxOfOrNull { it.score }
@@ -181,6 +182,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         viewModelScope.launch {
+            val prefs = container.preferencesDataStore.getSnapshot()
+            adaptiveScores = prefs.adaptiveScores.toMutableMap()
+            arenaFlow.update { current ->
+                if (current.phase == SprintPhase.IDLE) {
+                    current.copy(
+                        durationSeconds = prefs.defaultDurationSeconds,
+                        remainingMs = prefs.defaultDurationSeconds * 1000L,
+                    )
+                } else {
+                    current
+                }
+            }
             val trees = container.database.fermiTreeDao().getAll().map { it.toDomain() }
             val initial = trees.firstOrNull() ?: FermiTreeEvaluator.builtInTemplates().first()
             setActiveFermiTree(initial)
@@ -646,24 +659,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun importJsonBackupFromUri(uri: Uri) {
         viewModelScope.launch {
-            val result = runCatching {
-                val app = getApplication<Application>()
-                val raw = app.contentResolver.openInputStream(uri)?.use { stream ->
-                    val buffer = java.io.ByteArrayOutputStream()
-                    val chunk = ByteArray(8192)
-                    var total = 0
-                    while (true) {
-                        val read = stream.read(chunk)
-                        if (read <= 0) break
-                        total += read
-                        require(total <= ExportSanitizer.MAX_IMPORT_BYTES) {
-                            "Backup exceeds 512 KB safety limit."
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    val app = getApplication<Application>()
+                    val raw = app.contentResolver.openInputStream(uri)?.use { stream ->
+                        val buffer = java.io.ByteArrayOutputStream()
+                        val chunk = ByteArray(8192)
+                        var total = 0
+                        while (true) {
+                            val read = stream.read(chunk)
+                            if (read <= 0) break
+                            total += read
+                            require(total <= ExportSanitizer.MAX_IMPORT_BYTES) {
+                                "Backup exceeds 512 KB safety limit."
+                            }
+                            buffer.write(chunk, 0, read)
                         }
-                        buffer.write(chunk, 0, read)
-                    }
-                    buffer.toString(Charsets.UTF_8.name())
-                }.orEmpty()
-                ExportSanitizer.parseAndValidateBundle(raw).getOrThrow()
+                        buffer.toString(Charsets.UTF_8.name())
+                    }.orEmpty()
+                    ExportSanitizer.parseAndValidateBundle(raw).getOrThrow()
+                }
             }
             result.onSuccess { bundle ->
                 container.database.sprintSessionDao().upsertAll(

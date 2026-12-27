@@ -16,6 +16,7 @@ class ExportSanitizerTest {
     @Test
     fun csvCellEscapesFormulaPrefixesAndQuotesCommas() {
         assertEquals("'=cmd|' /C calc'!A0", ExportSanitizer.escapeCsvCell("=cmd|' /C calc'!A0"))
+        assertEquals("' =1+1", ExportSanitizer.escapeCsvCell(" =1+1"))
         assertEquals("'+1+1", ExportSanitizer.escapeCsvCell("+1+1"))
         assertEquals("'-20%", ExportSanitizer.escapeCsvCell("-20%"))
         assertEquals("'@SUM(A1)", ExportSanitizer.escapeCsvCell("@SUM(A1)"))

@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.quantsprint.R
 import com.northfield.quantsprint.ui.theme.LocalTerminalPalette
@@ -113,6 +114,7 @@ fun TactileNumericKeypad(
                 modifier = Modifier.weight(1f),
                 containerColor = palette.keycapAction,
                 enabled = allowsNegative,
+                cdOverride = "Minus",
             ) { press { onDigit("-") } }
             KeyCap("0", "key_0", Modifier.weight(1f), palette.keycap) { press { onDigit("0") } }
             KeyCap(
@@ -121,6 +123,7 @@ fun TactileNumericKeypad(
                 modifier = Modifier.weight(1f),
                 containerColor = palette.keycapAction,
                 enabled = allowsDecimal,
+                cdOverride = "Decimal point",
             ) { press { onDigit(".") } }
             KeyCap(
                 label = "↵",
@@ -173,11 +176,17 @@ private fun KeyCap(
             drawLine(tickColor, Offset(4f, 4f), Offset(4f + tick, 4f), stroke)
             drawLine(tickColor, Offset(4f, 4f), Offset(4f, 4f + tick), stroke)
         }
+        val labelSize = when {
+            label.length >= 6 -> 11
+            label.length > 2 -> 13
+            else -> 20
+        }
         Text(
             text = label,
-            style = tabularMonoStyle(fontSizeSp = if (label.length > 2) 13 else 20, weight = FontWeight.Bold),
+            style = tabularMonoStyle(fontSizeSp = labelSize, weight = FontWeight.Bold),
             color = effectiveContent,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

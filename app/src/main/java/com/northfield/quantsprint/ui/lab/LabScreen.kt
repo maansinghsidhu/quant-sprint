@@ -2,12 +2,15 @@ package com.northfield.quantsprint.ui.lab
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -76,35 +79,42 @@ fun LabScreen(
                 text = stringResource(R.string.lab_heatmap_title),
                 style = MaterialTheme.typography.titleMedium,
             )
-            OperationBucket.entries.forEach { bucket ->
-                val rowCells = heatmapCells.filter { it.bucket == bucket }.sortedBy { it.tierLevel }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = bucket.shortLabel,
-                        style = tabularMonoStyle(11, FontWeight.SemiBold),
-                        modifier = Modifier.weight(1.3f),
-                    )
-                    rowCells.forEach { cell ->
-                        val bg = when {
-                            cell.sampleCount == 0 -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
-                            cell.meanLatencyMs <= 1800L && cell.accuracyPct >= 85 ->
-                                palette.emerald.copy(alpha = 0.22f)
-                            cell.meanLatencyMs <= 3000L -> palette.amber.copy(alpha = 0.22f)
-                            else -> palette.crimson.copy(alpha = 0.22f)
-                        }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                OperationBucket.entries.forEach { bucket ->
+                    val rowCells = heatmapCells.filter { it.bucket == bucket }.sortedBy { it.tierLevel }
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Text(
-                            text = if (cell.sampleCount == 0) "L${cell.tierLevel}:—" else "${cell.meanLatencyMs}ms",
-                            style = tabularMonoStyle(10, FontWeight.Medium),
-                            modifier = Modifier
-                                .weight(1f)
-                                .background(bg, RoundedCornerShape(6.dp))
-                                .padding(vertical = 6.dp, horizontal = 4.dp),
+                            text = bucket.shortLabel,
+                            style = tabularMonoStyle(11, FontWeight.SemiBold),
+                            modifier = Modifier.widthIn(min = 76.dp),
                             maxLines = 1,
                         )
+                        rowCells.forEach { cell ->
+                            val bg = when {
+                                cell.sampleCount == 0 -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+                                cell.meanLatencyMs <= 1800L && cell.accuracyPct >= 85 ->
+                                    palette.emerald.copy(alpha = 0.22f)
+                                cell.meanLatencyMs <= 3000L -> palette.amber.copy(alpha = 0.22f)
+                                else -> palette.crimson.copy(alpha = 0.22f)
+                            }
+                            Text(
+                                text = if (cell.sampleCount == 0) "L${cell.tierLevel}:—" else "${cell.meanLatencyMs}ms",
+                                style = tabularMonoStyle(10, FontWeight.Medium),
+                                modifier = Modifier
+                                    .widthIn(min = 56.dp)
+                                    .background(bg, RoundedCornerShape(6.dp))
+                                    .padding(vertical = 6.dp, horizontal = 6.dp),
+                                maxLines = 1,
+                            )
+                        }
                     }
                 }
             }
@@ -159,7 +169,10 @@ fun LabScreen(
                         .testTag("btn_generate_case"),
                 ) {
                     if (lab.isGeneratingCase) {
-                        CircularProgressIndicator(strokeWidth = 2.dp)
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(18.dp),
+                            strokeWidth = 2.dp,
+                        )
                     } else {
                         Text(stringResource(R.string.lab_generate_case))
                     }

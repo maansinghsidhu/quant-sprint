@@ -1,0 +1,26 @@
+appId: com.northfield.quantsprint
+---
+- launchApp
+- assertVisible:
+    id: "btn_start_sprint"
+- takeScreenshot: "01-arena-ready"
+- tapOn:
+    id: "btn_start_sprint"
+- assertVisible:
+    id: "sprint_prompt"
+- tapOn:
+    id: "key_1"
+- tapOn:
+    id: "key_submit"
+- tapOn:
+    id: "key_skip"
+- takeScreenshot: "02-active-sprint"
+- tapOn:
+    id: "btn_end_sprint"
+- assertVisible:
+    id: "debrief_score"
+- takeScreenshot: "03-sprint-debrief"
+- tapOn:
+    id: "btn_run_again"
+- assertVisible:
+    id: "btn_start_sprint"

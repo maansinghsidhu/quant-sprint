@@ -1,0 +1,44 @@
+appId: com.northfield.quantsprint
+---
+- launchApp
+- tapOn:
+    id: "nav_settings"
+- assertVisible:
+    id: "pro_status_badge"
+- scrollUntilVisible:
+    element:
+      id: "pro_preview_switch"
+    direction: "DOWN"
+- tapOn:
+    id: "pro_preview_switch"
+- scrollUntilVisible:
+    element:
+      id: "pro_status_badge"
+    direction: "UP"
+- assertVisible: "Pro Active"
+- takeScreenshot: "05-settings-pro-active"
+- tapOn:
+    id: "nav_lab"
+- scrollUntilVisible:
+    element:
+      id: "btn_generate_case"
+    direction: "DOWN"
+- tapOn:
+    id: "btn_generate_case"
+- scrollUntilVisible:
+    element:
+      id: "btn_diagnose_speed"
+    direction: "DOWN"
+- tapOn:
+    id: "btn_diagnose_speed"
+- scrollUntilVisible:
+    element:
+      id: "btn_load_into_fermi"
+    direction: "DOWN"
+- assertVisible:
+    id: "btn_load_into_fermi"
+- takeScreenshot: "06-lab-ai-case"
+- tapOn:
+    id: "btn_load_into_fermi"
+- assertVisible:
+    id: "fermi_final_estimate"
