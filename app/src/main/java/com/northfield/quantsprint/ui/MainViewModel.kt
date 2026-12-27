@@ -123,10 +123,10 @@ data class QuantSprintUiState(
 class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val container: AppContainer = (application as QuantSprintApplication).container
 
-    private val _activeTab = MutableStateFlow(WorkspaceTab.ARENA)
-    private val _arena = MutableStateFlow(SprintArenaState())
-    private val _fermi = MutableStateFlow(FermiEditorState())
-    private val _lab = MutableStateFlow(LabState())
+    private val activeTabFlow = MutableStateFlow(WorkspaceTab.ARENA)
+    private val arenaFlow = MutableStateFlow(SprintArenaState())
+    private val fermiFlow = MutableStateFlow(FermiEditorState())
+    private val labFlow = MutableStateFlow(LabState())
     private val _effects = MutableSharedFlow<UiEffect>(extraBufferCapacity = 8)
     val effects: SharedFlow<UiEffect> = _effects.asSharedFlow()
 
@@ -149,11 +149,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     val uiState: StateFlow<QuantSprintUiState> = combine(
-        _activeTab,
+        activeTabFlow,
         baseDataFlow,
-        _arena,
-        _fermi,
-        _lab,
+        arenaFlow,
+        fermiFlow,
+        labFlow,
     ) { tab, base, arena, fermi, lab ->
         adaptiveScores = base.prefs.adaptiveScores.toMutableMap()
         val streak = DiagnosticsAnalyzer.computeDailyStreak(base.sessions.map { it.timestampEpochMs })
@@ -189,42 +189,42 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun selectTab(tab: WorkspaceTab) {
-        if (_arena.value.phase == SprintPhase.ACTIVE && tab != WorkspaceTab.ARENA) {
+        if (arenaFlow.value.phase == SprintPhase.ACTIVE && tab != WorkspaceTab.ARENA) {
             return
         }
-        _activeTab.value = tab
+        activeTabFlow.value = tab
     }
 
     fun handleLaunchAction(action: String?) {
         when (action) {
             "com.northfield.quantsprint.ACTION_START_SPRINT" -> {
-                _activeTab.value = WorkspaceTab.ARENA
+                activeTabFlow.value = WorkspaceTab.ARENA
                 startSprint(durationOverrideSeconds = 60)
             }
             "com.northfield.quantsprint.ACTION_OPEN_FERMI" -> {
-                _activeTab.value = WorkspaceTab.FERMI
+                activeTabFlow.value = WorkspaceTab.FERMI
             }
         }
     }
 
     fun selectMode(mode: DrillMode) {
-        _arena.update { it.copy(selectedMode = mode) }
+        arenaFlow.update { it.copy(selectedMode = mode) }
     }
 
     fun selectDuration(seconds: Int) {
-        _arena.update { it.copy(durationSeconds = seconds, remainingMs = seconds * 1000L) }
+        arenaFlow.update { it.copy(durationSeconds = seconds, remainingMs = seconds * 1000L) }
         viewModelScope.launch {
             container.preferencesDataStore.setDefaultDurationSeconds(seconds)
         }
     }
 
     fun selectTier(tier: DifficultyTier) {
-        _arena.update { it.copy(selectedTier = tier) }
+        arenaFlow.update { it.copy(selectedTier = tier) }
     }
 
     fun startSprint(durationOverrideSeconds: Int? = null) {
         timerJob?.cancel()
-        val current = _arena.value
+        val current = arenaFlow.value
         val durationSec = durationOverrideSeconds ?: current.durationSeconds
         questionSequence = 0
         val firstPrompt = DrillGenerator.nextPrompt(
@@ -237,7 +237,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         sprintEndElapsedMs = nowElapsed + durationSec * 1000L
         questionStartElapsedMs = nowElapsed
 
-        _arena.value = current.copy(
+        arenaFlow.value = current.copy(
             phase = SprintPhase.ACTIVE,
             durationSeconds = durationSec,
             remainingMs = durationSec * 1000L,
@@ -253,18 +253,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             while (true) {
                 val left = sprintEndElapsedMs - SystemClock.elapsedRealtime()
                 if (left <= 0L) {
-                    _arena.update { it.copy(remainingMs = 0L) }
+                    arenaFlow.update { it.copy(remainingMs = 0L) }
                     finishSprint()
                     break
                 }
-                _arena.update { it.copy(remainingMs = left) }
+                arenaFlow.update { it.copy(remainingMs = left) }
                 delay(50L)
             }
         }
     }
 
     fun onKeypadDigit(token: String) {
-        val state = _arena.value
+        val state = arenaFlow.value
         if (state.phase != SprintPhase.ACTIVE) return
         val prompt = state.currentPrompt ?: return
 
@@ -278,7 +278,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             else -> if (state.currentInput.length < 10) state.currentInput + token else state.currentInput
         }
 
-        _arena.update { it.copy(currentInput = nextInput) }
+        arenaFlow.update { it.copy(currentInput = nextInput) }
 
         val autoSubmit = uiState.value.preferences.autoSubmitExact
         if (autoSubmit && DrillGenerator.isExactAutoSubmitMatch(prompt, nextInput)) {
@@ -287,25 +287,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun onKeypadBackspace() {
-        val state = _arena.value
+        val state = arenaFlow.value
         if (state.phase != SprintPhase.ACTIVE || state.currentInput.isEmpty()) return
-        _arena.update { it.copy(currentInput = it.currentInput.dropLast(1)) }
+        arenaFlow.update { it.copy(currentInput = it.currentInput.dropLast(1)) }
     }
 
     fun onKeypadClear() {
-        if (_arena.value.phase != SprintPhase.ACTIVE) return
-        _arena.update { it.copy(currentInput = "") }
+        if (arenaFlow.value.phase != SprintPhase.ACTIVE) return
+        arenaFlow.update { it.copy(currentInput = "") }
     }
 
     fun onKeypadSkip() {
-        val state = _arena.value
+        val state = arenaFlow.value
         if (state.phase != SprintPhase.ACTIVE) return
         val prompt = state.currentPrompt ?: return
         recordAttemptAndAdvance(prompt, state.currentInput, isSkipped = true)
     }
 
     fun onKeypadSubmit() {
-        val state = _arena.value
+        val state = arenaFlow.value
         if (state.phase != SprintPhase.ACTIVE) return
         val prompt = state.currentPrompt ?: return
         if (state.currentInput.isBlank()) return
@@ -341,14 +341,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         )
 
         val nextPrompt = DrillGenerator.nextPrompt(
-            mode = _arena.value.selectedMode,
-            requestedTier = _arena.value.selectedTier,
+            mode = arenaFlow.value.selectedMode,
+            requestedTier = arenaFlow.value.selectedTier,
             adaptiveScores = adaptiveScores,
             sequenceIndex = questionSequence++,
         )
         questionStartElapsedMs = nowElapsed
 
-        _arena.update { prev ->
+        arenaFlow.update { prev ->
             prev.copy(
                 currentPrompt = nextPrompt,
                 currentInput = "",
@@ -362,7 +362,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun finishSprint() {
         timerJob?.cancel()
-        val state = _arena.value
+        val state = arenaFlow.value
         if (state.phase != SprintPhase.ACTIVE) return
 
         val summary = DiagnosticsAnalyzer.buildSummary(
@@ -374,7 +374,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             attempts = state.attempts,
         )
 
-        _arena.value = state.copy(
+        arenaFlow.value = state.copy(
             phase = if (state.attempts.isEmpty()) SprintPhase.IDLE else SprintPhase.DEBRIEF,
             lastCompletedSummary = if (state.attempts.isEmpty()) state.lastCompletedSummary else summary,
             currentInput = "",
@@ -390,7 +390,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun returnToArenaReady() {
-        _arena.update {
+        arenaFlow.update {
             it.copy(
                 phase = SprintPhase.IDLE,
                 remainingMs = it.durationSeconds * 1000L,
@@ -401,7 +401,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     // Fermi Workbench
     fun setActiveFermiTree(tree: FermiTree) {
-        _fermi.value = FermiEditorState(
+        fermiFlow.value = FermiEditorState(
             activeTree = tree,
             selectedNodeId = tree.nodes.firstOrNull()?.id,
             evaluation = FermiTreeEvaluator.evaluate(tree),
@@ -424,19 +424,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun updateFermiHeader(title: String, industry: String, targetUnit: String) {
-        val updated = _fermi.value.activeTree.copy(
+        val updated = fermiFlow.value.activeTree.copy(
             title = title,
             industry = industry,
             targetUnit = targetUnit,
             updatedAtEpochMs = System.currentTimeMillis(),
         )
-        _fermi.update {
+        fermiFlow.update {
             it.copy(activeTree = updated, evaluation = FermiTreeEvaluator.evaluate(updated))
         }
     }
 
     fun selectFermiNode(nodeId: String) {
-        _fermi.update { it.copy(selectedNodeId = nodeId) }
+        fermiFlow.update { it.copy(selectedNodeId = nodeId) }
     }
 
     fun updateSelectedFermiNode(
@@ -445,7 +445,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         unit: String? = null,
         operator: FermiOperator? = null,
     ) {
-        val current = _fermi.value
+        val current = fermiFlow.value
         val targetId = current.selectedNodeId ?: current.activeTree.nodes.firstOrNull()?.id ?: return
         val updatedNodes = current.activeTree.nodes.map { node ->
             if (node.id != targetId) {
@@ -463,13 +463,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             nodes = updatedNodes,
             updatedAtEpochMs = System.currentTimeMillis(),
         )
-        _fermi.update {
+        fermiFlow.update {
             it.copy(activeTree = updatedTree, evaluation = FermiTreeEvaluator.evaluate(updatedTree))
         }
     }
 
     fun addFermiNode() {
-        val current = _fermi.value
+        val current = fermiFlow.value
         val newNode = FermiNode(
             id = "node_${System.currentTimeMillis()}",
             label = "Conversion Factor",
@@ -481,7 +481,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             nodes = current.activeTree.nodes + newNode,
             updatedAtEpochMs = System.currentTimeMillis(),
         )
-        _fermi.value = FermiEditorState(
+        fermiFlow.value = FermiEditorState(
             activeTree = updatedTree,
             selectedNodeId = newNode.id,
             evaluation = FermiTreeEvaluator.evaluate(updatedTree),
@@ -489,7 +489,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun deleteSelectedFermiNode() {
-        val current = _fermi.value
+        val current = fermiFlow.value
         if (current.activeTree.nodes.size <= 1) {
             emitMessage("Keep at least 1 anchor factor in the tree.")
             return
@@ -500,7 +500,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             nodes = remaining,
             updatedAtEpochMs = System.currentTimeMillis(),
         )
-        _fermi.value = FermiEditorState(
+        fermiFlow.value = FermiEditorState(
             activeTree = updatedTree,
             selectedNodeId = remaining.firstOrNull()?.id,
             evaluation = FermiTreeEvaluator.evaluate(updatedTree),
@@ -509,7 +509,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun saveActiveFermiTree() {
         val isPro = uiState.value.preferences.isProEffective
-        val rawTree = _fermi.value.activeTree
+        val rawTree = fermiFlow.value.activeTree
         val treeToSave = if (isPro) {
             rawTree.copy(updatedAtEpochMs = System.currentTimeMillis())
         } else {
@@ -526,40 +526,40 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     // Lab & AI Coach
     fun updateLabIndustry(query: String) {
-        _lab.update { it.copy(industryQuery = query) }
+        labFlow.update { it.copy(industryQuery = query) }
     }
 
     fun generateAiCasePrompt() {
-        val query = _lab.value.industryQuery
+        val query = labFlow.value.industryQuery
         val isPro = uiState.value.preferences.isProEffective
-        _lab.update { it.copy(isGeneratingCase = true) }
+        labFlow.update { it.copy(isGeneratingCase = true) }
         viewModelScope.launch {
             val result = container.aiCoachRepository.generateIndustryCase(query, isPro)
-            _lab.update { it.copy(isGeneratingCase = false, generatedCase = result) }
+            labFlow.update { it.copy(isGeneratingCase = false, generatedCase = result) }
         }
     }
 
     fun loadGeneratedCaseIntoFermi() {
-        val spec = _lab.value.generatedCase ?: return
+        val spec = labFlow.value.generatedCase ?: return
         val tree = container.aiCoachRepository.toFermiTree(spec)
         setActiveFermiTree(tree)
-        _activeTab.value = WorkspaceTab.FERMI
+        activeTabFlow.value = WorkspaceTab.FERMI
         emitMessage("Loaded '${tree.title}' into Fermi Workbench.")
     }
 
     fun diagnoseBottlenecks() {
         val isPro = uiState.value.preferences.isProEffective
         val sessions = uiState.value.sessions
-        _lab.update { it.copy(isDiagnosing = true) }
+        labFlow.update { it.copy(isDiagnosing = true) }
         viewModelScope.launch {
             val advice = container.aiCoachRepository.diagnoseBottlenecks(sessions, isPro)
-            _lab.update { it.copy(isDiagnosing = false, diagnosticAdvice = advice) }
+            labFlow.update { it.copy(isDiagnosing = false, diagnosticAdvice = advice) }
         }
     }
 
     // Exports & Portability
     fun exportLatestSummaryText() {
-        val summary = _arena.value.lastCompletedSummary ?: uiState.value.sessions.firstOrNull()
+        val summary = arenaFlow.value.lastCompletedSummary ?: uiState.value.sessions.firstOrNull()
         if (summary == null) {
             emitMessage("Complete a sprint first to export its summary.")
             return
@@ -572,7 +572,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun exportSessionsCsv() {
         val sessions = uiState.value.sessions.ifEmpty {
-            listOfNotNull(_arena.value.lastCompletedSummary)
+            listOfNotNull(arenaFlow.value.lastCompletedSummary)
         }
         if (sessions.isEmpty()) {
             emitMessage("Complete a sprint first to export CSV telemetry.")
