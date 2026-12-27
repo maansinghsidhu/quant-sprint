@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="start_60s_sprint"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_sprint"
+        android:shortcutShortLabel="@string/shortcut_sprint_short"
+        android:shortcutLongLabel="@string/shortcut_sprint_long">
+        <intent
+            android:action="com.northfield.quantsprint.ACTION_START_SPRINT"
+            android:targetPackage="com.northfield.quantsprint"
+            android:targetClass="com.northfield.quantsprint.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="open_fermi_tree"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_fermi"
+        android:shortcutShortLabel="@string/shortcut_fermi_short"
+        android:shortcutLongLabel="@string/shortcut_fermi_long">
+        <intent
+            android:action="com.northfield.quantsprint.ACTION_OPEN_FERMI"
+            android:targetPackage="com.northfield.quantsprint"
+            android:targetClass="com.northfield.quantsprint.MainActivity" />
+    </shortcut>
+</shortcuts>

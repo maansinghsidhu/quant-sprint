@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuantSprint</string>
+    <string name="nav_arena">الساحة</string>
+    <string name="nav_fermi">فيرمي</string>
+    <string name="nav_lab">المختبر</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <string name="arena_title">ساحة QuantSprint</string>
+    <string name="arena_ready_subtitle">حساب ذهني فائق السرعة، نسبة التغير وتقدير السوق</string>
+    <string name="arena_start_sprint">بدء سباق %1$ds</string>
+    <string name="arena_end_sprint">إنهاء</string>
+    <string name="arena_run_again">إعادة المحاولة</string>
+    <string name="arena_score_label">النتيجة</string>
+    <string name="arena_streak_label">التتابع</string>
+    <string name="arena_mean_ms_label">المتوسط</string>
+    <string name="arena_p95_ms_label">P95</string>
+    <string name="arena_accuracy_label">الدقة</string>
+    <string name="arena_best_label">أفضل 60ث</string>
+    <string name="arena_target_hint">انقر أدناه · إرسال تلقائي عند التطابق التام</string>
+    <string name="arena_debrief_title">تقرير السباق</string>
+    <string name="arena_weakest_bucket">نقطة الضعف: %1$s</string>
+    <string name="arena_export_csv">تصدير CSV</string>
+    <string name="arena_share_summary">مشاركة الملخص</string>
+    <string name="arena_open_lab">مدرب الذكاء الاصطناعي</string>
+    <string name="arena_skip_question">تخطي</string>
+    <string name="arena_submit_answer">إرسال</string>
+
+    <string name="mode_zetamac">مزيج Zetamac</string>
+    <string name="mode_percentage">نسبة التغير Δ%</string>
+    <string name="mode_compound">معدل النمو CAGR</string>
+    <string name="mode_fraction">كسر → %</string>
+    <string name="mode_case_mix">مزيج الحالات</string>
+
+    <string name="duration_60s">60ث</string>
+    <string name="duration_120s">120ث</string>
+
+    <string name="tier_auto">تلقائي</string>
+    <string name="tier_standard">مستوى 1 قياسي</string>
+    <string name="tier_analyst">مستوى 2 محلل</string>
+    <string name="tier_associate">مستوى 3 مساعد</string>
+    <string name="tier_partner">مستوى 4 شريك</string>
+
+    <string name="fermi_title">شجرة تقدير فيرمي</string>
+    <string name="fermi_subtitle">مُقدّر سوق مهيكل من الأعلى لأسفل ومن الأسفل لأعلى</string>
+    <string name="fermi_new_workbook">دفتر عمل جديد</string>
+    <string name="fermi_template_top_down">من الأعلى لأسفل</string>
+    <string name="fermi_template_bottom_up">من الأسفل لأعلى</string>
+    <string name="fermi_add_node">إضافة عامل</string>
+    <string name="fermi_save_workbook">حفظ الشجرة</string>
+    <string name="fermi_node_label">اسم العامل</string>
+    <string name="fermi_node_value">القيمة المقدرة</string>
+    <string name="fermi_node_unit">الوحدة (مثل أشخاص، $، %)</string>
+    <string name="fermi_node_operator">المعامل</string>
+    <string name="fermi_delete_node">إزالة</string>
+    <string name="fermi_final_estimate">حجم السوق الضمني</string>
+    <string name="fermi_unit_valid">الوحدات متوازنة</string>
+    <string name="fermi_pro_workbooks_notice">يتضمن الإصدار المجاني دفتر عمل واحد نشط. قم بالترقية إلى Pro للحصول على أشجار غير محدودة.</string>
+
+    <string name="lab_title">مختبر Quant ومدرب الذكاء الاصطناعي</string>
+    <string name="lab_heatmap_title">خريطة حرارية لتأخير العمليات</string>
+    <string name="lab_ai_title">مدرب الحالات والعقبات من Gemini</string>
+    <string name="lab_industry_hint">القطاع (مثل محطات EV، التكنولوجيا المالية، الطيران)</string>
+    <string name="lab_generate_case">توليد حالة</string>
+    <string name="lab_diagnose_speed">تشخيص العقبات</string>
+    <string name="lab_load_into_fermi">تحميل إلى فيرمي</string>
+    <string name="lab_exports_title">التقارير ونقل البيانات</string>
+    <string name="lab_export_pdf">تقرير إعداد PDF (Pro)</string>
+    <string name="lab_export_anki">حزمة تدريب Anki (Pro)</string>
+    <string name="lab_export_json">نسخة احتياطية JSON</string>
+    <string name="lab_import_json">استعادة JSON</string>
+    <string name="lab_pro_locked">مطلوب اشتراك Pro</string>
+
+    <string name="settings_title">إعدادات المحطة</string>
+    <string name="settings_pro_card_title">QuantSprint Pro</string>
+    <string name="settings_pro_active">اشتراك Pro مفعل</string>
+    <string name="settings_pro_free">الإصدار المجاني</string>
+    <string name="settings_restore_purchases">استعادة المشتريات</string>
+    <string name="settings_pro_preview_title">معاينة Pro (فحص / بدون إنترنت)</string>
+    <string name="settings_pro_preview_desc">تبديل ميزة Pro محلياً للاختبار بدون إنترنت</string>
+    <string name="settings_cloud_sync_title">مزامنة سحابية متعددة المستأجرين</string>
+    <string name="settings_sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="settings_sync_now">مزامنة الآن</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_prefs_title">تفضيلات الأداة</string>
+    <string name="settings_auto_submit">إرسال تلقائي عند التطابق التام</string>
+    <string name="settings_haptics">اهتزاز لوحة المفاتيح</string>
+    <string name="settings_dynamic_color">ألوان Material You الديناميكية</string>
+    <string name="settings_theme_label">المظهر</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+
+    <string name="widget_title">سباق 60ث اليومي من QuantSprint</string>
+    <string name="widget_description">تتبع تتابعك اليومي وابدأ سباق حساب ذهني لمدة 60 ثانية بنقرة واحدة.</string>
+    <string name="widget_launch_cta">بدء 60ث</string>
+
+    <string name="shortcut_sprint_short">سباق 60ث</string>
+    <string name="shortcut_sprint_long">بدء سباق الحساب الذهني 60ث</string>
+    <string name="shortcut_fermi_short">شجرة فيرمي</string>
+    <string name="shortcut_fermi_long">فتح شجرة تقدير حجم السوق فيرمي</string>
+
+    <string name="cd_backspace">حذف حرف</string>
+    <string name="cd_clear">مسح الإدخال</string>
+    <string name="cd_submit">إرسال الإجابة</string>
+    <string name="cd_sparkline">رسم بياني مباشر لتأخير استجابة الأسئلة</string>
+    <string name="cd_fermi_canvas">رسم بياني تفاعلي لشجرة فيرمي</string>
+</resources>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuantSprint</string>
+    <string name="nav_arena">竞技场</string>
+    <string name="nav_fermi">费米</string>
+    <string name="nav_lab">实验室</string>
+    <string name="nav_settings">设置</string>
+
+    <string name="arena_title">QuantSprint 竞技场</string>
+    <string name="arena_ready_subtitle">零延迟心算、% 增长率与案例估算终端</string>
+    <string name="arena_start_sprint">开始 %1$ds 冲刺</string>
+    <string name="arena_end_sprint">结束</string>
+    <string name="arena_run_again">再来一次</string>
+    <string name="arena_score_label">得分</string>
+    <string name="arena_streak_label">连续</string>
+    <string name="arena_mean_ms_label">平均</string>
+    <string name="arena_p95_ms_label">P95</string>
+    <string name="arena_accuracy_label">准确率</string>
+    <string name="arena_best_label">最佳 60s</string>
+    <string name="arena_target_hint">轻触下方数字 · 完全匹配时自动提交</string>
+    <string name="arena_debrief_title">冲刺复盘</string>
+    <string name="arena_weakest_bucket">瓶颈: %1$s</string>
+    <string name="arena_export_csv">导出 CSV</string>
+    <string name="arena_share_summary">分享总结</string>
+    <string name="arena_open_lab">AI 教练</string>
+    <string name="arena_skip_question">跳过</string>
+    <string name="arena_submit_answer">提交</string>
+
+    <string name="mode_zetamac">Zetamac 混合</string>
+    <string name="mode_percentage">百分比变化 Δ</string>
+    <string name="mode_compound">复合年增长率</string>
+    <string name="mode_fraction">分数 → %</string>
+    <string name="mode_case_mix">案例混合</string>
+
+    <string name="duration_60s">60秒</string>
+    <string name="duration_120s">120秒</string>
+
+    <string name="tier_auto">自动</string>
+    <string name="tier_standard">L1 标杆</string>
+    <string name="tier_analyst">L2 分析师</string>
+    <string name="tier_associate">L3 经理</string>
+    <string name="tier_partner">L4 合伙人</string>
+
+    <string name="fermi_title">费米市场估算树</string>
+    <string name="fermi_subtitle">自上而下与自下而上结构化市场估算器</string>
+    <string name="fermi_new_workbook">新建工作簿</string>
+    <string name="fermi_template_top_down">自上而下</string>
+    <string name="fermi_template_bottom_up">自下而上</string>
+    <string name="fermi_add_node">添加因子</string>
+    <string name="fermi_save_workbook">保存估算树</string>
+    <string name="fermi_node_label">因子名称</string>
+    <string name="fermi_node_value">估算数值</string>
+    <string name="fermi_node_unit">单位 (如: 人, $, %)</string>
+    <string name="fermi_node_operator">运算符</string>
+    <string name="fermi_delete_node">移除</string>
+    <string name="fermi_final_estimate">隐含市场规模</string>
+    <string name="fermi_unit_valid">单位平衡校验通过</string>
+    <string name="fermi_pro_workbooks_notice">免费版包含 1 个活跃工作簿。升级至 Pro 解锁无限保存的估算树。</string>
+
+    <string name="lab_title">Quant 实验室与 AI 教练</string>
+    <string name="lab_heatmap_title">运算延迟热力图</string>
+    <string name="lab_ai_title">Gemini 案例与瓶颈分析教练</string>
+    <string name="lab_industry_hint">行业 (例: 充电桩, 金融科技, 航空)</string>
+    <string name="lab_generate_case">生成案例提问</string>
+    <string name="lab_diagnose_speed">诊断运算瓶颈</string>
+    <string name="lab_load_into_fermi">加载到费米树</string>
+    <string name="lab_exports_title">报告与数据导出</string>
+    <string name="lab_export_pdf">PDF 面试准备报告 (Pro)</string>
+    <string name="lab_export_anki">Anki 记忆卡包 (Pro)</string>
+    <string name="lab_export_json">JSON 备份</string>
+    <string name="lab_import_json">恢复 JSON</string>
+    <string name="lab_pro_locked">需要 Pro 权限</string>
+
+    <string name="settings_title">终端设置</string>
+    <string name="settings_pro_card_title">QuantSprint Pro</string>
+    <string name="settings_pro_active">Pro 已激活</string>
+    <string name="settings_pro_free">免费版</string>
+    <string name="settings_restore_purchases">恢复购买</string>
+    <string name="settings_pro_preview_title">Pro 预览 (QA / 离线测试)</string>
+    <string name="settings_pro_preview_desc">本地切换 Pro 权限以便离线评估</string>
+    <string name="settings_cloud_sync_title">多租户云端同步</string>
+    <string name="settings_sign_in_google">使用 Google 登录</string>
+    <string name="settings_sync_now">立即同步</string>
+    <string name="settings_sign_out">退出登录</string>
+    <string name="settings_prefs_title">键盘与显示偏好</string>
+    <string name="settings_auto_submit">完全匹配时自动提交</string>
+    <string name="settings_haptics">触觉按键振动</string>
+    <string name="settings_dynamic_color">Material You 动态取色</string>
+    <string name="settings_theme_label">外观主题</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+
+    <string name="widget_title">QuantSprint 每日 60秒冲刺</string>
+    <string name="widget_description">保持每日连续记录，一键启动 60 秒心算冲刺。</string>
+    <string name="widget_launch_cta">启动 60s</string>
+
+    <string name="shortcut_sprint_short">60s 冲刺</string>
+    <string name="shortcut_sprint_long">启动 60 秒心算冲刺</string>
+    <string name="shortcut_fermi_short">费米估算树</string>
+    <string name="shortcut_fermi_long">打开费米市场规模估算树</string>
+
+    <string name="cd_backspace">退格</string>
+    <string name="cd_clear">清空输入</string>
+    <string name="cd_submit">提交答案</string>
+    <string name="cd_sparkline">实时答题延迟曲线</string>
+    <string name="cd_fermi_canvas">交互式费米估算树图表</string>
+</resources>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuantSprint</string>
+    <string name="nav_arena">Arena</string>
+    <string name="nav_fermi">Fermi</string>
+    <string name="nav_lab">Lab</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="arena_title">QuantSprint Arena</string>
+    <string name="arena_ready_subtitle">Zero-lag mental math, % delta &amp; case sizing terminal</string>
+    <string name="arena_start_sprint">Start %1$ds Sprint</string>
+    <string name="arena_end_sprint">End</string>
+    <string name="arena_run_again">Run Again</string>
+    <string name="arena_score_label">Score</string>
+    <string name="arena_streak_label">Streak</string>
+    <string name="arena_mean_ms_label">Mean</string>
+    <string name="arena_p95_ms_label">P95</string>
+    <string name="arena_accuracy_label">Accuracy</string>
+    <string name="arena_best_label">Best 60s</string>
+    <string name="arena_target_hint">Tap keys below · Auto-submits exact match</string>
+    <string name="arena_debrief_title">Sprint Debrief</string>
+    <string name="arena_weakest_bucket">Bottleneck: %1$s</string>
+    <string name="arena_export_csv">Export CSV</string>
+    <string name="arena_share_summary">Share Summary</string>
+    <string name="arena_open_lab">AI Coach</string>
+    <string name="arena_skip_question">Skip</string>
+    <string name="arena_submit_answer">Submit</string>
+
+    <string name="mode_zetamac">Zetamac Mix</string>
+    <string name="mode_percentage">Pct Delta Δ%</string>
+    <string name="mode_compound">CAGR Growth</string>
+    <string name="mode_fraction">Frac → %</string>
+    <string name="mode_case_mix">Case Mix</string>
+
+    <string name="duration_60s">60s</string>
+    <string name="duration_120s">120s</string>
+
+    <string name="tier_auto">Auto</string>
+    <string name="tier_standard">L1 Std</string>
+    <string name="tier_analyst">L2 Analyst</string>
+    <string name="tier_associate">L3 Assoc</string>
+    <string name="tier_partner">L4 Partner</string>
+
+    <string name="fermi_title">Fermi Sizing Tree</string>
+    <string name="fermi_subtitle">Structured top-down &amp; bottom-up market estimator</string>
+    <string name="fermi_new_workbook">New Workbook</string>
+    <string name="fermi_template_top_down">Top-Down</string>
+    <string name="fermi_template_bottom_up">Bottom-Up</string>
+    <string name="fermi_add_node">Add Factor</string>
+    <string name="fermi_save_workbook">Save Tree</string>
+    <string name="fermi_node_label">Factor Label</string>
+    <string name="fermi_node_value">Estimate Value</string>
+    <string name="fermi_node_unit">Unit (e.g. people, $, %)</string>
+    <string name="fermi_node_operator">Operator</string>
+    <string name="fermi_delete_node">Remove</string>
+    <string name="fermi_final_estimate">Implied Market Size</string>
+    <string name="fermi_unit_valid">Units balanced</string>
+    <string name="fermi_pro_workbooks_notice">Free tier includes 1 active workbook. Upgrade to Pro for unlimited saved trees.</string>
+
+    <string name="lab_title">Quant Lab &amp; AI Coach</string>
+    <string name="lab_heatmap_title">Operation Latency Heatmap</string>
+    <string name="lab_ai_title">Gemini Case &amp; Bottleneck Coach</string>
+    <string name="lab_industry_hint">Industry (e.g. EV Charging, FinTech, Aviation)</string>
+    <string name="lab_generate_case">Generate Case Prompt</string>
+    <string name="lab_diagnose_speed">Diagnose Bottlenecks</string>
+    <string name="lab_load_into_fermi">Load into Fermi</string>
+    <string name="lab_exports_title">Reports &amp; Data Portability</string>
+    <string name="lab_export_pdf">PDF Readiness Report (Pro)</string>
+    <string name="lab_export_anki">Anki Drill Pack (Pro)</string>
+    <string name="lab_export_json">JSON Backup</string>
+    <string name="lab_import_json">Restore JSON</string>
+    <string name="lab_pro_locked">Pro Tier Required</string>
+
+    <string name="settings_title">Terminal Settings</string>
+    <string name="settings_pro_card_title">QuantSprint Pro</string>
+    <string name="settings_pro_active">Pro Active</string>
+    <string name="settings_pro_free">Free Tier</string>
+    <string name="settings_restore_purchases">Restore Purchases</string>
+    <string name="settings_pro_preview_title">QA / Offline Pro Preview</string>
+    <string name="settings_pro_preview_desc">Toggle Pro entitlement locally for offline evaluation</string>
+    <string name="settings_cloud_sync_title">Multi-Tenant Cloud Sync</string>
+    <string name="settings_sign_in_google">Sign In with Google</string>
+    <string name="settings_sync_now">Sync Now</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_prefs_title">Instrument Preferences</string>
+    <string name="settings_auto_submit">Auto-Submit Exact Match</string>
+    <string name="settings_haptics">Tactile Keypad Haptics</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_theme_label">Appearance</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+
+    <string name="widget_title">QuantSprint Daily 60s</string>
+    <string name="widget_description">Track your daily streak and launch a 60-second mental math sprint in one tap.</string>
+    <string name="widget_launch_cta">Start 60s</string>
+
+    <string name="shortcut_sprint_short">60s Sprint</string>
+    <string name="shortcut_sprint_long">Start 60s Mental Math Sprint</string>
+    <string name="shortcut_fermi_short">Fermi Tree</string>
+    <string name="shortcut_fermi_long">Open Fermi Market Sizing Tree</string>
+
+    <string name="cd_backspace">Backspace</string>
+    <string name="cd_clear">Clear input</string>
+    <string name="cd_submit">Submit answer</string>
+    <string name="cd_sparkline">Live question response latency sparkline</string>
+    <string name="cd_fermi_canvas">Interactive Fermi sizing tree diagram</string>
+</resources>

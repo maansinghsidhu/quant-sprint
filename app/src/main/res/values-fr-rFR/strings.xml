@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuantSprint</string>
+    <string name="nav_arena">Arène</string>
+    <string name="nav_fermi">Fermi</string>
+    <string name="nav_lab">Lab</string>
+    <string name="nav_settings">Paramètres</string>
+
+    <string name="arena_title">Arène QuantSprint</string>
+    <string name="arena_ready_subtitle">Calcul mental ultra-rapide, delta % et terminal de cas</string>
+    <string name="arena_start_sprint">Lancer sprint %1$ds</string>
+    <string name="arena_end_sprint">Fin</string>
+    <string name="arena_run_again">Recommencer</string>
+    <string name="arena_score_label">Score</string>
+    <string name="arena_streak_label">Série</string>
+    <string name="arena_mean_ms_label">Moyenne</string>
+    <string name="arena_p95_ms_label">P95</string>
+    <string name="arena_accuracy_label">Précision</string>
+    <string name="arena_best_label">Meilleur 60s</string>
+    <string name="arena_target_hint">Appuyez ci-dessous · Soumission auto exacte</string>
+    <string name="arena_debrief_title">Bilan du sprint</string>
+    <string name="arena_weakest_bucket">Goulot d\'étranglement : %1$s</string>
+    <string name="arena_export_csv">Exporter CSV</string>
+    <string name="arena_share_summary">Partager le résumé</string>
+    <string name="arena_open_lab">Coach IA</string>
+    <string name="arena_skip_question">Passer</string>
+    <string name="arena_submit_answer">Valider</string>
+
+    <string name="mode_zetamac">Mix Zetamac</string>
+    <string name="mode_percentage">Delta % Δ</string>
+    <string name="mode_compound">Croissance CAGR</string>
+    <string name="mode_fraction">Frac → %</string>
+    <string name="mode_case_mix">Mix de cas</string>
+
+    <string name="duration_60s">60s</string>
+    <string name="duration_120s">120s</string>
+
+    <string name="tier_auto">Auto</string>
+    <string name="tier_standard">L1 Std</string>
+    <string name="tier_analyst">L2 Analyste</string>
+    <string name="tier_associate">L3 Assoc</string>
+    <string name="tier_partner">L4 Associé</string>
+
+    <string name="fermi_title">Arbre de dimensionnement Fermi</string>
+    <string name="fermi_subtitle">Estimateur de marché structuré top-down et bottom-up</string>
+    <string name="fermi_new_workbook">Nouveau classeur</string>
+    <string name="fermi_template_top_down">Top-Down</string>
+    <string name="fermi_template_bottom_up">Bottom-Up</string>
+    <string name="fermi_add_node">Ajouter facteur</string>
+    <string name="fermi_save_workbook">Enregistrer l\'arbre</string>
+    <string name="fermi_node_label">Nom du facteur</string>
+    <string name="fermi_node_value">Valeur estimée</string>
+    <string name="fermi_node_unit">Unité (ex. pers, $, %)</string>
+    <string name="fermi_node_operator">Opérateur</string>
+    <string name="fermi_delete_node">Supprimer</string>
+    <string name="fermi_final_estimate">Taille de marché implicite</string>
+    <string name="fermi_unit_valid">Unités équilibrées</string>
+    <string name="fermi_pro_workbooks_notice">L\'offre gratuite inclut 1 classeur actif. Passez à Pro pour des arbres illimités.</string>
+
+    <string name="lab_title">Laboratoire Quant et Coach IA</string>
+    <string name="lab_heatmap_title">Carte thermique de latence des opérations</string>
+    <string name="lab_ai_title">Coach de cas et goulots d\'étranglement Gemini</string>
+    <string name="lab_industry_hint">Industrie (ex. Recharge VE, FinTech, Aviation)</string>
+    <string name="lab_generate_case">Générer un cas</string>
+    <string name="lab_diagnose_speed">Diagnostiquer les goulots</string>
+    <string name="lab_load_into_fermi">Charger dans Fermi</string>
+    <string name="lab_exports_title">Rapports et portabilité des données</string>
+    <string name="lab_export_pdf">Rapport PDF de préparation (Pro)</string>
+    <string name="lab_export_anki">Pack d\'entraînement Anki (Pro)</string>
+    <string name="lab_export_json">Sauvegarde JSON</string>
+    <string name="lab_import_json">Restaurer JSON</string>
+    <string name="lab_pro_locked">Niveau Pro requis</string>
+
+    <string name="settings_title">Paramètres du terminal</string>
+    <string name="settings_pro_card_title">QuantSprint Pro</string>
+    <string name="settings_pro_active">Pro actif</string>
+    <string name="settings_pro_free">Offre gratuite</string>
+    <string name="settings_restore_purchases">Restaurer les achats</string>
+    <string name="settings_pro_preview_title">Aperçu Pro (QA / Hors ligne)</string>
+    <string name="settings_pro_preview_desc">Activez Pro localement pour évaluation hors ligne</string>
+    <string name="settings_cloud_sync_title">Synchronisation cloud multi-locataire</string>
+    <string name="settings_sign_in_google">Se connecter avec Google</string>
+    <string name="settings_sync_now">Synchroniser</string>
+    <string name="settings_sign_out">Se déconnecter</string>
+    <string name="settings_prefs_title">Préférences de l\'instrument</string>
+    <string name="settings_auto_submit">Soumission auto de correspondance exacte</string>
+    <string name="settings_haptics">Vibrations tactiles du clavier</string>
+    <string name="settings_dynamic_color">Couleur dynamique Material You</string>
+    <string name="settings_theme_label">Apparence</string>
+    <string name="settings_privacy_policy">Politique de confidentialité</string>
+
+    <string name="widget_title">Sprint quotidien 60s QuantSprint</string>
+    <string name="widget_description">Suivez votre série quotidienne et lancez un sprint de calcul mental de 60 secondes.</string>
+    <string name="widget_launch_cta">Lancer 60s</string>
+
+    <string name="shortcut_sprint_short">Sprint 60s</string>
+    <string name="shortcut_sprint_long">Lancer un sprint de calcul mental de 60s</string>
+    <string name="shortcut_fermi_short">Arbre Fermi</string>
+    <string name="shortcut_fermi_long">Ouvrir l\'arbre de dimensionnement de marché Fermi</string>
+
+    <string name="cd_backspace">Retour arrière</string>
+    <string name="cd_clear">Effacer la saisie</string>
+    <string name="cd_submit">Soumettre la réponse</string>
+    <string name="cd_sparkline">Graphique de latence des réponses en direct</string>
+    <string name="cd_fermi_canvas">Diagramme interactif de l\'arbre Fermi</string>
+</resources>
