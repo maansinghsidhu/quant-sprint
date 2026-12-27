@@ -363,6 +363,7 @@ private fun ArenaActiveContent(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ArenaDebriefContent(
     summary: SprintSummary?,
