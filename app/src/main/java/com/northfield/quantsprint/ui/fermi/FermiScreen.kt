@@ -62,10 +62,10 @@ fun FermiScreen(
     val selectedNode = fermi.activeTree.nodes.firstOrNull { it.id == fermi.selectedNodeId }
         ?: fermi.activeTree.nodes.firstOrNull()
 
-    var valueDraft by remember(selectedNode?.id) {
+    var valueDraft by remember(fermi.activeTree.id, selectedNode?.id) {
         mutableStateOf(selectedNode?.value?.toString().orEmpty())
     }
-    LaunchedEffect(selectedNode?.id) {
+    LaunchedEffect(fermi.activeTree.id, selectedNode?.id) {
         if (selectedNode != null) {
             valueDraft = if (selectedNode.value % 1.0 == 0.0 && selectedNode.value < 1e9) {
                 selectedNode.value.toLong().toString()

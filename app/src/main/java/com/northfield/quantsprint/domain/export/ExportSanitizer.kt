@@ -23,7 +23,8 @@ object ExportSanitizer {
     }
 
     fun escapeCsvCell(raw: String): String {
-        val neutralized = if (raw.isNotEmpty() && raw[0] in formulaTriggerChars) {
+        val firstNonWs = raw.trimStart().firstOrNull()
+        val neutralized = if (firstNonWs != null && firstNonWs in formulaTriggerChars) {
             "'$raw"
         } else {
             raw

@@ -1,0 +1,32 @@
+appId: com.northfield.quantsprint
+---
+- launchApp
+- tapOn:
+    id: "nav_fermi"
+- assertVisible:
+    id: "fermi_final_estimate"
+- tapOn:
+    id: "btn_template_bottom_up"
+- assertVisible:
+    id: "fermi_node_0"
+- tapOn:
+    id: "fermi_node_0"
+- scrollUntilVisible:
+    element:
+      id: "btn_add_node"
+    direction: "DOWN"
+- tapOn:
+    id: "btn_add_node"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_tree"
+    direction: "DOWN"
+- tapOn:
+    id: "btn_save_tree"
+- scrollUntilVisible:
+    element:
+      id: "fermi_final_estimate"
+    direction: "UP"
+- assertVisible:
+    id: "fermi_final_estimate"
+- takeScreenshot: "04-fermi-tree-saved"

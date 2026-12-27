@@ -141,13 +141,14 @@ private fun ArenaReadyContent(
         }
 
         // Swiss Telemetry Strip
-        Row(
+        FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(10.dp))
                 .border(1.dp, palette.hairline, RoundedCornerShape(10.dp))
                 .padding(12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             TelemetryStat(
                 label = stringResource(R.string.arena_streak_label),
@@ -362,6 +363,7 @@ private fun ArenaActiveContent(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ArenaDebriefContent(
     summary: SprintSummary?,
@@ -393,9 +395,10 @@ private fun ArenaDebriefContent(
                     .padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     TelemetryStat(
                         label = stringResource(R.string.arena_score_label),

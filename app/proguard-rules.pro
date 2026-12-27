@@ -18,7 +18,10 @@
 }
 
 # Room Database Entities & DAOs
--keep class * extends androidx.room.RoomDatabase
+-keep class * extends androidx.room.RoomDatabase {
+    <init>();
+    *;
+}
 -keep @androidx.room.Entity class com.northfield.quantsprint.** { *; }
 -keep @androidx.room.Dao interface com.northfield.quantsprint.** { *; }
 

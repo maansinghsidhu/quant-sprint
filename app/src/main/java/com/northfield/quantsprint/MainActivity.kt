@@ -32,7 +32,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        viewModel.handleLaunchAction(intent?.action)
+        if (savedInstanceState == null) {
+            viewModel.handleLaunchAction(intent?.action)
+        }
 
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
