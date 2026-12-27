@@ -1,0 +1,21 @@
+Danışmanlık mülakatları ve işlem masası testleri için zihin matematiğini sıfır gecikmeyle ve reklamsız çalıştırın.
+
+QuantSprint, vaka mülakatları ve yüksek hızlı nicel beceriler için tasarlanmış bir finans terminalidir.
+
+TEMEL ÖZELLİKLER (%100 ÇEVRİMDIŞI VE REKLAMSIZ)
+• Hızlı Tuş Takımı Arenası: Zamanlı sprintlerde sistem klavyesi gecikmesini ortadan kaldırır.
+• Canlı Gecikme Telemetrisi: 2000ms hedef çizgisiyle gerçek zamanlı yanıt süresi takibi.
+• 5 Eğitim Motoru: Zetamac aritmetik (+, −, ×, ÷), Yüzde Delta %, CAGR, Kesirler ve Vaka Karışımı.
+• İnteraktif Fermi Çalışma Alanı: Birim cebir doğrulamalı pazar boyutu ağaçları.
+• Ana Ekran Glance 2x2 Widget'ı: Günlük serinizi ve en iyi skorunuzu takip edin.
+• Temiz Veri Aktarımı: Oturumları dilediğiniz zaman CSV veya metin olarak dışarı aktarın.
+
+QUANTSPRINT PRO (İSTEĞE BAĞLI YÜKSELTME)
+• Gemini 2.5 Flash Yapay Zeka Koçu: Özel Fermi senaryoları üretin ve darboğazları teşhis edin.
+• İsteğe bağlı Google Bulut Senkronizasyonu.
+• Profesyonel PDF raporları ve Anki bilgi kartı desteleri.
+• Sınırsız Fermi çalışma kitabı ve gecikme ısı haritası.
+
+GİZLİLİK SÖZÜ
+Reklam yok, takipçi yok ve zorunlu oturum açma yok.
+Gizlilik Politikası: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quant-sprint

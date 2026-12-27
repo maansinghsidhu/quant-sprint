@@ -1,0 +1,21 @@
+Allena il calcolo mentale per colloqui di consulenza e test di trading con zero ritardo e senza pubblicità.
+
+QuantSprint è un terminale finanziario progettato per case interview e calcolo quantitativo rapido.
+
+CARATTERISTICHE PRINCIPALI (100% OFFLINE E SENZA PUBBLICITÀ)
+• Tastierino numerico rapido: elimina la latenza della tastiera di sistema nei test a tempo.
+• Telemetria della latenza in tempo reale: monitoraggio dei ms con obiettivo di 2000 ms.
+• 5 Motori di allenamento: Aritmetica Zetamac (+, −, ×, ÷), Variazione %, CAGR, Frazioni e Casi.
+• Area di lavoro Fermi interattiva: Alberi di dimensionamento del mercato con convalida delle unità.
+• Widget Glance 2x2: traccia la tua serie giornaliera e i punteggi migliori.
+• Esportazione pulita: esporta le sessioni in CSV o testo semplice.
+
+QUANTSPRINT PRO (AGGIORNAMENTO OPZIONALE)
+• Coach IA Gemini 2.5 Flash: genera scenari Fermi personalizzati e diagnostica i colli di bottiglia.
+• Sincronizzazione cloud Google opzionale.
+• Report PDF professionali e mazzi Anki.
+• Quaderni Fermi illimitati e mappa termica della latenza.
+
+IMPEGNO SULLA PRIVACY
+Nessun annuncio, tracciamento o login obbligatorio.
+Informativa sulla privacy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quant-sprint

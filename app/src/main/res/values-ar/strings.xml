@@ -27,9 +27,9 @@
     <string name="arena_submit_answer">إرسال</string>
 
     <string name="mode_zetamac">مزيج Zetamac</string>
-    <string name="mode_percentage">نسبة التغير Δ%</string>
+    <string name="mode_percentage" formatted="false">نسبة التغير Δ%</string>
     <string name="mode_compound">معدل النمو CAGR</string>
-    <string name="mode_fraction">كسر → %</string>
+    <string name="mode_fraction" formatted="false">كسر → %</string>
     <string name="mode_case_mix">مزيج الحالات</string>
 
     <string name="duration_60s">60ث</string>
@@ -50,7 +50,7 @@
     <string name="fermi_save_workbook">حفظ الشجرة</string>
     <string name="fermi_node_label">اسم العامل</string>
     <string name="fermi_node_value">القيمة المقدرة</string>
-    <string name="fermi_node_unit">الوحدة (مثل أشخاص، $، %)</string>
+    <string name="fermi_node_unit" formatted="false">الوحدة (مثل أشخاص، $، %)</string>
     <string name="fermi_node_operator">المعامل</string>
     <string name="fermi_delete_node">إزالة</string>
     <string name="fermi_final_estimate">حجم السوق الضمني</string>

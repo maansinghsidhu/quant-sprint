@@ -1,0 +1,1 @@
+Lanzamiento inicial 1.0.0: Arena de teclado rápido, telemetría de latencia, entrenamientos Zetamac/% Delta/CAGR, árboles de mercado Fermi interactivos, widget Glance, Pro tier y sincronización opcional.
