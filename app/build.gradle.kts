@@ -132,6 +132,11 @@ ksp {
     arg("room.incremental", "true")
 }
 
+// Prevent kspReleaseKotlin and kspDebugKotlin from racing on shared Room schema files under parallel builds.
+tasks.matching { it.name == "kspReleaseKotlin" }.configureEach {
+    mustRunAfter("kspDebugKotlin")
+}
+
 detekt {
     config.setFrom(rootProject.file("config/detekt/detekt.yml"))
     buildUponDefaultConfig = true
