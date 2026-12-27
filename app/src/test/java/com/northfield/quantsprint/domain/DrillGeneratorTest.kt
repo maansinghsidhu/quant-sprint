@@ -4,11 +4,11 @@ import com.northfield.quantsprint.domain.engine.DrillGenerator
 import com.northfield.quantsprint.domain.model.DifficultyTier
 import com.northfield.quantsprint.domain.model.DrillMode
 import com.northfield.quantsprint.domain.model.OperationBucket
-import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.random.Random
 
 class DrillGeneratorTest {
     @Test

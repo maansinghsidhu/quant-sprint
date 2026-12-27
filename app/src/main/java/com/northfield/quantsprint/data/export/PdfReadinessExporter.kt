@@ -10,10 +10,10 @@ import com.northfield.quantsprint.domain.engine.DiagnosticsAnalyzer
 import com.northfield.quantsprint.domain.engine.FermiTree
 import com.northfield.quantsprint.domain.engine.FermiTreeEvaluator
 import com.northfield.quantsprint.domain.model.SprintSummary
-import java.io.File
-import java.io.FileOutputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
 
 object PdfReadinessExporter {
     suspend fun exportFileAndUri(
@@ -83,7 +83,7 @@ object PdfReadinessExporter {
         y += 18f
         canvas.drawText("Best Sprint Score : $bestScore", 40f, y, bodyPaint)
         y += 18f
-        canvas.drawText("Avg Mean Latency  : ${avgMeanMs} ms   |   Avg Accuracy: $avgAcc%", 40f, y, bodyPaint)
+        canvas.drawText("Avg Mean Latency  : $avgMeanMs ms   |   Avg Accuracy: $avgAcc%", 40f, y, bodyPaint)
         y += 28f
 
         canvas.drawText("BOTTLENECK DIAGNOSIS", 40f, y, headingPaint)

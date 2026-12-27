@@ -5,11 +5,11 @@ import com.northfield.quantsprint.domain.model.DifficultyTier
 import com.northfield.quantsprint.domain.model.DrillMode
 import com.northfield.quantsprint.domain.model.OperationBucket
 import com.northfield.quantsprint.domain.model.QuestionAttempt
-import java.time.LocalDate
-import java.time.ZoneOffset
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.LocalDate
+import java.time.ZoneOffset
 
 class DiagnosticsAnalyzerTest {
     @Test

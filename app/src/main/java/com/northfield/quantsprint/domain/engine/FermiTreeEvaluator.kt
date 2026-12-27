@@ -1,8 +1,8 @@
 package com.northfield.quantsprint.domain.engine
 
+import kotlinx.serialization.Serializable
 import java.util.Locale
 import kotlin.math.abs
-import kotlinx.serialization.Serializable
 
 @Serializable
 enum class FermiOperator(val symbol: String) {

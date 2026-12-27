@@ -13,11 +13,11 @@ import com.northfield.quantsprint.domain.engine.FermiOperator
 import com.northfield.quantsprint.domain.engine.FermiTemplateKind
 import com.northfield.quantsprint.domain.engine.FermiTree
 import com.northfield.quantsprint.domain.model.SprintSummary
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.util.Locale
 
 @Serializable
 data class AiCaseNodeSpec(
