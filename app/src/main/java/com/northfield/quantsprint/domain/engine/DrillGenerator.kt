@@ -58,10 +58,13 @@ object DrillGenerator {
 
     fun evaluateAnswer(prompt: DrillPrompt, rawInput: String): Boolean {
         val trimmed = rawInput.trim()
-        if (trimmed.isEmpty() || trimmed == "-" || trimmed == "." || trimmed == "-.") return false
+        if (isIncompleteInput(trimmed)) return false
         val parsed = trimmed.toDoubleOrNull() ?: return false
         return abs(parsed - prompt.numericAnswer) <= prompt.tolerance
     }
+
+    private fun isIncompleteInput(trimmed: String): Boolean =
+        trimmed.isEmpty() || trimmed == "-" || trimmed == "." || trimmed == "-."
 
     fun isExactAutoSubmitMatch(prompt: DrillPrompt, rawInput: String): Boolean {
         val trimmed = rawInput.trim()

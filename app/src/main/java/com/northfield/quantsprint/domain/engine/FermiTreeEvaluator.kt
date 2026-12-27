@@ -1,8 +1,8 @@
 package com.northfield.quantsprint.domain.engine
 
 import java.util.Locale
-import kotlinx.serialization.Serializable
 import kotlin.math.abs
+import kotlinx.serialization.Serializable
 
 @Serializable
 enum class FermiOperator(val symbol: String) {
@@ -156,9 +156,7 @@ object FermiTreeEvaluator {
     }
 
     private fun combineMultiplyUnits(current: String, next: String): String {
-        if (next.isBlank() || next == "%" || next.equals("ratio", ignoreCase = true) ||
-            next.equals("share", ignoreCase = true)
-        ) {
+        if (isDimensionlessUnit(next)) {
             return current
         }
         val slashIndex = next.indexOf('/')
@@ -171,6 +169,12 @@ object FermiTreeEvaluator {
         }
         return if (current == next) current else "$current·$next"
     }
+
+    private fun isDimensionlessUnit(unit: String): Boolean =
+        unit.isBlank() ||
+            unit == "%" ||
+            unit.equals("ratio", ignoreCase = true) ||
+            unit.equals("share", ignoreCase = true)
 
     private fun combineDivideUnits(current: String, next: String): String {
         if (next.isBlank() || next == "%" || next.equals("ratio", ignoreCase = true)) return current

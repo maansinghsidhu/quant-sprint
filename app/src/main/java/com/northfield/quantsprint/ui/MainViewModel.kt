@@ -413,7 +413,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             .firstOrNull { it.templateKind == kind }
             ?: FermiTreeEvaluator.builtInTemplates().first()
         val copy = template.copy(
-            id = if (uiState.value.preferences.isProEffective) "tree_${System.currentTimeMillis()}" else "free_active_tree",
+            id = if (uiState.value.preferences.isProEffective) {
+                "tree_${System.currentTimeMillis()}"
+            } else {
+                "free_active_tree"
+            },
             updatedAtEpochMs = System.currentTimeMillis(),
         )
         setActiveFermiTree(copy)

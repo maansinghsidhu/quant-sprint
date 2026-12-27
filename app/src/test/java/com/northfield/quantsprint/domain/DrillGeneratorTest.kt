@@ -42,7 +42,10 @@ class DrillGeneratorTest {
                     sequenceIndex = idx,
                     random = rng,
                 )
-                assertTrue("Mode $mode failed eval on ${prompt.promptText}", DrillGenerator.evaluateAnswer(prompt, prompt.expectedAnswer))
+                assertTrue(
+                    "Mode $mode failed eval on ${prompt.promptText}",
+                    DrillGenerator.evaluateAnswer(prompt, prompt.expectedAnswer),
+                )
             }
         }
     }

@@ -48,10 +48,11 @@ fun TactileNumericKeypad(
     val haptics = LocalHapticFeedback.current
     val palette = LocalTerminalPalette.current
 
-    fun buzz() {
+    fun press(action: () -> Unit) {
         if (hapticsEnabled) {
             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         }
+        action()
     }
 
     Column(
@@ -62,45 +63,45 @@ fun TactileNumericKeypad(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            KeyCap("1", "key_1", Modifier.weight(1f), palette.keycap) { buzz(); onDigit("1") }
-            KeyCap("2", "key_2", Modifier.weight(1f), palette.keycap) { buzz(); onDigit("2") }
-            KeyCap("3", "key_3", Modifier.weight(1f), palette.keycap) { buzz(); onDigit("3") }
+            KeyCap("1", "key_1", Modifier.weight(1f), palette.keycap) { press { onDigit("1") } }
+            KeyCap("2", "key_2", Modifier.weight(1f), palette.keycap) { press { onDigit("2") } }
+            KeyCap("3", "key_3", Modifier.weight(1f), palette.keycap) { press { onDigit("3") } }
             KeyCap(
                 label = "⌫",
                 tag = "key_backspace",
                 modifier = Modifier.weight(1f),
                 containerColor = palette.keycapAction,
                 cdOverride = stringResource(R.string.cd_backspace),
-            ) { buzz(); onBackspace() }
+            ) { press(onBackspace) }
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            KeyCap("4", "key_4", Modifier.weight(1f), palette.keycap) { buzz(); onDigit("4") }
-            KeyCap("5", "key_5", Modifier.weight(1f), palette.keycap) { buzz(); onDigit("5") }
-            KeyCap("6", "key_6", Modifier.weight(1f), palette.keycap) { buzz(); onDigit("6") }
+            KeyCap("4", "key_4", Modifier.weight(1f), palette.keycap) { press { onDigit("4") } }
+            KeyCap("5", "key_5", Modifier.weight(1f), palette.keycap) { press { onDigit("5") } }
+            KeyCap("6", "key_6", Modifier.weight(1f), palette.keycap) { press { onDigit("6") } }
             KeyCap(
                 label = "CLR",
                 tag = "key_clear",
                 modifier = Modifier.weight(1f),
                 containerColor = palette.keycapAction,
                 cdOverride = stringResource(R.string.cd_clear),
-            ) { buzz(); onClear() }
+            ) { press(onClear) }
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            KeyCap("7", "key_7", Modifier.weight(1f), palette.keycap) { buzz(); onDigit("7") }
-            KeyCap("8", "key_8", Modifier.weight(1f), palette.keycap) { buzz(); onDigit("8") }
-            KeyCap("9", "key_9", Modifier.weight(1f), palette.keycap) { buzz(); onDigit("9") }
+            KeyCap("7", "key_7", Modifier.weight(1f), palette.keycap) { press { onDigit("7") } }
+            KeyCap("8", "key_8", Modifier.weight(1f), palette.keycap) { press { onDigit("8") } }
+            KeyCap("9", "key_9", Modifier.weight(1f), palette.keycap) { press { onDigit("9") } }
             KeyCap(
                 label = stringResource(R.string.arena_skip_question),
                 tag = "key_skip",
                 modifier = Modifier.weight(1f),
                 containerColor = palette.keycapAction,
-            ) { buzz(); onSkip() }
+            ) { press(onSkip) }
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -112,15 +113,15 @@ fun TactileNumericKeypad(
                 modifier = Modifier.weight(1f),
                 containerColor = palette.keycapAction,
                 enabled = allowsNegative,
-            ) { buzz(); onDigit("-") }
-            KeyCap("0", "key_0", Modifier.weight(1f), palette.keycap) { buzz(); onDigit("0") }
+            ) { press { onDigit("-") } }
+            KeyCap("0", "key_0", Modifier.weight(1f), palette.keycap) { press { onDigit("0") } }
             KeyCap(
                 label = ".",
                 tag = "key_dot",
                 modifier = Modifier.weight(1f),
                 containerColor = palette.keycapAction,
                 enabled = allowsDecimal,
-            ) { buzz(); onDigit(".") }
+            ) { press { onDigit(".") } }
             KeyCap(
                 label = "↵",
                 tag = "key_submit",
@@ -128,7 +129,7 @@ fun TactileNumericKeypad(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
                 cdOverride = stringResource(R.string.cd_submit),
-            ) { buzz(); onSubmit() }
+            ) { press(onSubmit) }
         }
     }
 }

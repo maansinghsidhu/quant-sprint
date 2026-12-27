@@ -72,7 +72,7 @@ class AiCoachRepository(private val context: Context) {
                     },
                 )
                 val prompt = """
-                    Generate a realistic management-consulting Fermi market-sizing case prompt for the "$industry" industry.
+                    Generate a management-consulting Fermi market-sizing case prompt for "$industry".
                     Return STRICT JSON matching:
                     {
                       "title": "short case title",
@@ -116,7 +116,8 @@ class AiCoachRepository(private val context: Context) {
 
         if (FirebaseApp.getApps(context).isNotEmpty()) {
             val statsSummary = sessions.take(5).joinToString("; ") { s ->
-                "mode=${s.mode.id},score=${s.score}/${s.totalAnswered},meanMs=${s.meanLatencyMs},weak=${s.weakestBucket?.id}"
+                "mode=${s.mode.id},score=${s.score}/${s.totalAnswered}," +
+                    "meanMs=${s.meanLatencyMs},weak=${s.weakestBucket?.id}"
             }
             val remoteResult = runCatching {
                 val model = Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
@@ -200,7 +201,8 @@ class AiCoachRepository(private val context: Context) {
                 industry = industry,
                 templateKind = "BOTTOM_UP",
                 targetUnit = "$/yr",
-                promptBrief = "Estimate annual US highway DC fast-charging revenue across long-distance BEV corridors. Validate charger utilization against daily corridor traffic.",
+                promptBrief = "Estimate annual US highway DC fast-charging revenue across long-distance BEV " +
+                    "corridors. Validate charger utilization against daily corridor traffic.",
                 sanityBenchmark = "Cross-check implied kWh sold against ~3M active US BEVs driving ~12K miles/yr.",
                 nodes = listOf(
                     AiCaseNodeSpec("US Active BEVs", 3_200_000.0, "vehicles", "MULTIPLY"),
@@ -215,8 +217,10 @@ class AiCoachRepository(private val context: Context) {
                 industry = industry,
                 templateKind = "TOP_DOWN",
                 targetUnit = "$/yr",
-                promptBrief = "Size annual US private outpatient MRI & CT scan spend outside hospital networks. Segment insured adults by annual diagnostic scan incidence.",
-                sanityBenchmark = "Expect ~$12B–$25B standalone outpatient diagnostic spend vs ~$110B total hospital imaging.",
+                promptBrief = "Size annual US private outpatient MRI & CT scan spend outside hospital networks. " +
+                    "Segment insured adults by annual diagnostic scan incidence.",
+                sanityBenchmark = "Expect ~$12B–$25B standalone outpatient diagnostic spend vs " +
+                    "~$110B total hospital imaging.",
                 nodes = listOf(
                     AiCaseNodeSpec("US Insured Population", 300_000_000.0, "people", "MULTIPLY"),
                     AiCaseNodeSpec("Annual Advanced Scan Rate", 0.12, "scans/people", "MULTIPLY"),
@@ -230,7 +234,8 @@ class AiCoachRepository(private val context: Context) {
                 industry = industry,
                 templateKind = "TOP_DOWN",
                 targetUnit = "$/yr",
-                promptBrief = "Estimate annual US addressable software and services spend in $industry. Anchor on active commercial accounts and realistic annual contract value.",
+                promptBrief = "Estimate annual US addressable software and services spend in $industry. " +
+                    "Anchor on active commercial accounts and realistic annual contract value.",
                 sanityBenchmark = "Verify implied penetration does not exceed 3% of sector GDP (~$28T US total).",
                 nodes = listOf(
                     AiCaseNodeSpec("Target US Enterprises", 450_000.0, "firms", "MULTIPLY"),

@@ -109,7 +109,11 @@ object DiagnosticsAnalyzer {
         }
         val weakest = detectWeakestBucket(allAttempts) ?: OperationBucket.MUL
         val bucketAttempts = allAttempts.filter { it.bucket == weakest }
-        val meanMs = if (bucketAttempts.isEmpty()) 0L else bucketAttempts.map { it.latencyMs }.sum() / bucketAttempts.size
+        val meanMs = if (bucketAttempts.isEmpty()) {
+            0L
+        } else {
+            bucketAttempts.map { it.latencyMs }.sum() / bucketAttempts.size
+        }
         val acc = if (bucketAttempts.isEmpty()) {
             0
         } else {
@@ -125,7 +129,8 @@ object DiagnosticsAnalyzer {
         return BottleneckDiagnostic(
             weakestBucket = weakest,
             headline = "${weakest.shortLabel} Bottleneck (${meanMs}ms · $acc% acc)",
-            prescription = "Run 2 focused ${mode.label} sprints at L$avgTier targeting sub-1,800ms recall before advancing.",
+            prescription = "Run 2 focused ${mode.label} sprints at L$avgTier " +
+                "targeting sub-1,800ms recall before advancing.",
             recommendedMode = mode,
             recommendedTier = DifficultyTier.fromLevel(avgTier),
         )
