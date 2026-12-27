@@ -217,10 +217,6 @@ private fun ArenaReadyContent(
             }
         }
 
-        LatencySparklineCanvas(
-            attempts = lastSummary?.attempts.orEmpty(),
-        )
-
         Button(
             onClick = onStartSprint,
             modifier = Modifier
@@ -234,6 +230,10 @@ private fun ArenaReadyContent(
                 style = MaterialTheme.typography.titleMedium,
             )
         }
+
+        LatencySparklineCanvas(
+            attempts = lastSummary?.attempts.orEmpty(),
+        )
     }
 }
 

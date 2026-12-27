@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.northfield.quantsprint.data.local.ThemePreference
 import com.northfield.quantsprint.data.local.UserPreferences
 import com.northfield.quantsprint.domain.engine.DrillGenerator
@@ -117,16 +118,16 @@ class QuantSprintUiTest {
             )
         }
 
-        composeRule.onNodeWithTag("btn_start_sprint").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("btn_start_sprint").performScrollTo().assertIsDisplayed().performClick()
         composeRule.onNodeWithTag("sprint_prompt").assertIsDisplayed()
         composeRule.onNodeWithTag("key_1").assertIsDisplayed().performClick()
         composeRule.onNodeWithTag("btn_end_sprint").performClick()
 
         composeRule.onNodeWithTag("nav_fermi").performClick()
-        composeRule.onNodeWithTag("fermi_final_estimate").assertIsDisplayed()
+        composeRule.onNodeWithTag("fermi_final_estimate").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_settings").performClick()
-        composeRule.onNodeWithTag("pro_preview_switch").performClick()
-        composeRule.onNodeWithTag("pro_status_badge").assertIsDisplayed()
+        composeRule.onNodeWithTag("pro_preview_switch").performScrollTo().performClick()
+        composeRule.onNodeWithTag("pro_status_badge").performScrollTo().assertIsDisplayed()
     }
 }
