@@ -170,8 +170,8 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
 
-    implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.playServicesAuth)
+    implementation(libs.androidx.credentials.core)
+    implementation(libs.androidx.credentials.auth)
     implementation(libs.google.identity.googleid)
 
     implementation(libs.kotlinx.coroutines.android)
