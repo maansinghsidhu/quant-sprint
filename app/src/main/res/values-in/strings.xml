@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuantSprint</string>
+    <string name="nav_arena">Arena</string>
+    <string name="nav_fermi">Fermi</string>
+    <string name="nav_lab">Lab</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <string name="arena_title">Arena QuantSprint</string>
+    <string name="arena_ready_subtitle" formatted="false">Matematika mental kilat, delta % &amp; terminal case sizing</string>
+    <string name="arena_start_sprint">Mulai sprint %1$ds</string>
+    <string name="arena_end_sprint">Selesai</string>
+    <string name="arena_run_again">Ulangi</string>
+    <string name="arena_score_label">Skor</string>
+    <string name="arena_streak_label">Beruntun</string>
+    <string name="arena_mean_ms_label">Rata-rata</string>
+    <string name="arena_p95_ms_label">P95</string>
+    <string name="arena_accuracy_label">Akurasi</string>
+    <string name="arena_best_label">Terbaik 60s</string>
+    <string name="arena_target_hint">Ketuk tombol di bawah · Kirim otomatis saat cocok</string>
+    <string name="arena_debrief_title">Debrief Sprint</string>
+    <string name="arena_weakest_bucket">Bottleneck: %1$s</string>
+    <string name="arena_export_csv">Ekspor CSV</string>
+    <string name="arena_share_summary">Bagikan Ringkasan</string>
+    <string name="arena_open_lab">Pelatih AI</string>
+    <string name="arena_skip_question">Lewati</string>
+    <string name="arena_submit_answer">Kirim</string>
+
+    <string name="mode_zetamac">Mix Zetamac</string>
+    <string name="mode_percentage">Delta % Δ</string>
+    <string name="mode_compound">Pertumbuhan CAGR</string>
+    <string name="mode_fraction">Pecahan → %</string>
+    <string name="mode_case_mix">Mix Case</string>
+
+    <string name="duration_60s">60s</string>
+    <string name="duration_120s">120s</string>
+
+    <string name="tier_auto">Auto</string>
+    <string name="tier_standard">L1 Std</string>
+    <string name="tier_analyst">L2 Analis</string>
+    <string name="tier_associate">L3 Assoc</string>
+    <string name="tier_partner">L4 Partner</string>
+
+    <string name="fermi_title">Pohon Estimasi Fermi</string>
+    <string name="fermi_subtitle">Estimator pasar terstruktur top-down &amp; bottom-up</string>
+    <string name="fermi_new_workbook">Buku Kerja Baru</string>
+    <string name="fermi_template_top_down">Top-Down</string>
+    <string name="fermi_template_bottom_up">Bottom-Up</string>
+    <string name="fermi_add_node">Tambah Faktor</string>
+    <string name="fermi_save_workbook">Simpan Pohon</string>
+    <string name="fermi_node_label">Nama Faktor</string>
+    <string name="fermi_node_value">Nilai Estimasi</string>
+    <string name="fermi_node_unit">Satuan (cth. orang, $, %)</string>
+    <string name="fermi_node_operator">Operator</string>
+    <string name="fermi_delete_node">Hapus</string>
+    <string name="fermi_final_estimate">Ukuran Pasar Tersirat</string>
+    <string name="fermi_unit_valid">Satuan seimbang</string>
+    <string name="fermi_pro_workbooks_notice">Paket gratis mencakup 1 buku kerja aktif. Upgrade ke Pro untuk pohon tanpa batas.</string>
+
+    <string name="lab_title">Lab Quant &amp; Pelatih AI</string>
+    <string name="lab_heatmap_title">Peta Panas Latensi Operasi</string>
+    <string name="lab_ai_title">Pelatih Case &amp; Bottleneck Gemini</string>
+    <string name="lab_industry_hint">Industri (cth. EV Charging, FinTech, Penerbangan)</string>
+    <string name="lab_generate_case">Buat Prompt Case</string>
+    <string name="lab_diagnose_speed">Diagnosis Bottleneck</string>
+    <string name="lab_load_into_fermi">Muat ke Fermi</string>
+    <string name="lab_exports_title">Laporan &amp; Portabilitas Data</string>
+    <string name="lab_export_pdf">Laporan Kesiapan PDF (Pro)</string>
+    <string name="lab_export_anki">Paket Drill Anki (Pro)</string>
+    <string name="lab_export_json">Cadangan JSON</string>
+    <string name="lab_import_json">Pulihkan JSON</string>
+    <string name="lab_pro_locked">Paket Pro Diperlukan</string>
+
+    <string name="settings_title">Pengaturan Terminal</string>
+    <string name="settings_pro_card_title">QuantSprint Pro</string>
+    <string name="settings_pro_active">Pro Aktif</string>
+    <string name="settings_pro_free">Paket Gratis</string>
+    <string name="settings_restore_purchases">Pulihkan Pembelian</string>
+    <string name="settings_pro_preview_title">Pratinjau Pro (QA / Offline)</string>
+    <string name="settings_pro_preview_desc">Beralih hak akses Pro secara lokal untuk evaluasi offline</string>
+    <string name="settings_cloud_sync_title">Sinkronisasi Cloud Multi-Tenant</string>
+    <string name="settings_sign_in_google">Masuk dengan Google</string>
+    <string name="settings_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_prefs_title">Preferensi Instrumen</string>
+    <string name="settings_auto_submit">Kirim Otomatis Saat Cocok</string>
+    <string name="settings_haptics">Haptik Keypad</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_theme_label">Tampilan</string>
+    <string name="settings_privacy_policy">Kebijakan Privasi</string>
+
+    <string name="widget_title">Sprint 60s Harian QuantSprint</string>
+    <string name="widget_description">Lacak streak harian Anda dan mulai sprint matematika mental 60 detik dalam satu ketukan.</string>
+    <string name="widget_launch_cta">Mulai 60s</string>
+
+    <string name="shortcut_sprint_short">Sprint 60s</string>
+    <string name="shortcut_sprint_long">Mulai Sprint Matematika Mental 60s</string>
+    <string name="shortcut_fermi_short">Pohon Fermi</string>
+    <string name="shortcut_fermi_long">Buka Pohon Estimasi Pasar Fermi</string>
+
+    <string name="cd_backspace">Hapus</string>
+    <string name="cd_clear">Kosongkan Input</string>
+    <string name="cd_submit">Kirim Jawaban</string>
+    <string name="cd_sparkline">Grafik sparkline latensi respons pertanyaan langsung</string>
+    <string name="cd_fermi_canvas">Diagram pohon estimasi Fermi interaktif</string>
+</resources>
