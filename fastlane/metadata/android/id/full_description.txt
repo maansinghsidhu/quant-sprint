@@ -1,0 +1,21 @@
+Latih matematika mental untuk wawancara konsultasi dan tes trading dengan nol jeda dan tanpa iklan.
+
+QuantSprint adalah terminal keuangan yang dirancang untuk wawancara kasus dan ketangkasan kuantitatif.
+
+FITUR UTAMA (100% OFFLINE & TANPA IKLAN)
+• Keypad Cepat: Menghilangkan latensi keyboard sistem selama sprint berwaktu.
+• Telemetri Latensi Langsung: Pelacakan waktu respons (ms) dengan target 2000 ms.
+• 5 Mesin Latihan: Aritmatika Zetamac (+, −, ×, ÷), Perubahan Persentase %, CAGR, Pecahan, dan Kasus.
+• Workbench Fermi Interaktif: Pohon ukuran pasar dengan validasi unit aljabar.
+• Widget Beranda Glance 2x2: Lacak streak harian dan skor terbaik Anda.
+• Portabilitas Bersih: Ekspor sesi ke CSV atau teks kapan saja.
+
+QUANTSPRINT PRO (PENINGKATAN OPSIONAL)
+• Pelatih AI Gemini 2.5 Flash: Hasilkan skenario Fermi khusus dan diagnosis hambatan.
+• Sinkronisasi Cloud Google opsional.
+• Laporan PDF profesional dan dek Anki.
+• Buku kerja Fermi tak terbatas dan peta panas latensi.
+
+JANJI PRIVASI
+Tanpa iklan, tanpa pelacak, dan tanpa login wajib.
+Kebijakan Privasi: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quant-sprint

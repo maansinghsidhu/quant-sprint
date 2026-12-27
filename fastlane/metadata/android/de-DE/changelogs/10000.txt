@@ -1,0 +1,1 @@
+Erster Release 1.0.0: Schnelles Tastenfeld, Live-Latenz, Zetamac/% Delta/CAGR-Training, interaktiver Fermi-Baum, Glance-Widget und Pro-Stufe.

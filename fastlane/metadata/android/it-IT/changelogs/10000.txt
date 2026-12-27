@@ -1,0 +1,1 @@
+Rilascio iniziale 1.0.0: Tastierino rapido, telemetria della latenza, allenamenti Zetamac/% Delta/CAGR, albero Fermi interattivo, widget Glance e piano Pro.

@@ -1,0 +1,1 @@
+Sortie initiale 1.0.0 : Arène de clavier rapide, télémétrie de latence, entraînements Zetamac/% Delta/CAGR, arbre Fermi interactif, widget Glance et version Pro.

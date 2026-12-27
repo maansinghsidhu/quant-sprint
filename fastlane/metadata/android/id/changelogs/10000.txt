@@ -1,0 +1,1 @@
+Rilis awal 1.0.0: Arena keypad cepat, telemetri latensi, latihan Zetamac/% Delta/CAGR, pohon Fermi interaktif, widget Glance, dan tingkat Pro.

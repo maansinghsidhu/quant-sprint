@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuantSprint</string>
+    <string name="nav_arena">アリーナ</string>
+    <string name="nav_fermi">フェルミ</string>
+    <string name="nav_lab">ラボ</string>
+    <string name="nav_settings">設定</string>
+
+    <string name="arena_title">QuantSprint アリーナ</string>
+    <string name="arena_ready_subtitle" formatted="false">超高速暗算、%デルタ &amp; ケースサイジング端末</string>
+    <string name="arena_start_sprint">%1$ds スプリントを開始</string>
+    <string name="arena_end_sprint">終了</string>
+    <string name="arena_run_again">もう一度</string>
+    <string name="arena_score_label">スコア</string>
+    <string name="arena_streak_label">ストリーク</string>
+    <string name="arena_mean_ms_label">平均</string>
+    <string name="arena_p95_ms_label">P95</string>
+    <string name="arena_accuracy_label">正答率</string>
+    <string name="arena_best_label">ベスト 60s</string>
+    <string name="arena_target_hint">下部をタップ · 一致で自動送信</string>
+    <string name="arena_debrief_title">スプリント結果</string>
+    <string name="arena_weakest_bucket">ボトルネック: %1$s</string>
+    <string name="arena_export_csv">CSVエクスポート</string>
+    <string name="arena_share_summary">結果を共有</string>
+    <string name="arena_open_lab">AIコーチ</string>
+    <string name="arena_skip_question">スキップ</string>
+    <string name="arena_submit_answer">送信</string>
+
+    <string name="mode_zetamac">Zetamac ミックス</string>
+    <string name="mode_percentage" formatted="false">%デルタ Δ</string>
+    <string name="mode_compound">CAGR 成長率</string>
+    <string name="mode_fraction" formatted="false">分数 → %</string>
+    <string name="mode_case_mix">ケースミックス</string>
+
+    <string name="duration_60s">60秒</string>
+    <string name="duration_120s">120秒</string>
+
+    <string name="tier_auto">自動</string>
+    <string name="tier_standard">L1 標準</string>
+    <string name="tier_analyst">L2 アナリスト</string>
+    <string name="tier_associate">L3 アソシエイト</string>
+    <string name="tier_partner">L4 パートナー</string>
+
+    <string name="fermi_title">フェルミ推計ツリー</string>
+    <string name="fermi_subtitle">構造化トップダウン &amp; ボトムアップ市場推計</string>
+    <string name="fermi_new_workbook">新規ワークブック</string>
+    <string name="fermi_template_top_down">トップダウン</string>
+    <string name="fermi_template_bottom_up">ボトムアップ</string>
+    <string name="fermi_add_node">要素を追加</string>
+    <string name="fermi_save_workbook">ツリーを保存</string>
+    <string name="fermi_node_label">要素名</string>
+    <string name="fermi_node_value">見積もり値</string>
+    <string name="fermi_node_unit" formatted="false">単位 (例: 人, $, %)</string>
+    <string name="fermi_node_operator">演算子</string>
+    <string name="fermi_delete_node">削除</string>
+    <string name="fermi_final_estimate">推定市場規模</string>
+    <string name="fermi_unit_valid">単位バランス良好</string>
+    <string name="fermi_pro_workbooks_notice">無料プランでは1つのツリーを保存できます。無制限にするにはProへアップグレード。</string>
+
+    <string name="lab_title">Quant ラボ &amp; AIコーチ</string>
+    <string name="lab_heatmap_title">演算レイテンシヒートマップ</string>
+    <string name="lab_ai_title">Gemini ケース &amp; ボトルネックコーチ</string>
+    <string name="lab_industry_hint">業界 (例: EV充電, FinTech, 航空)</string>
+    <string name="lab_generate_case">ケースを生成</string>
+    <string name="lab_diagnose_speed">ボトルネック診断</string>
+    <string name="lab_load_into_fermi">Fermiに読み込む</string>
+    <string name="lab_exports_title">レポート &amp; データ移行</string>
+    <string name="lab_export_pdf">PDF面接準備レポート (Pro)</string>
+    <string name="lab_export_anki">Anki ドリルパック (Pro)</string>
+    <string name="lab_export_json">JSONバックアップ</string>
+    <string name="lab_import_json">JSON復元</string>
+    <string name="lab_pro_locked">Proプランが必要です</string>
+
+    <string name="settings_title">端末設定</string>
+    <string name="settings_pro_card_title">QuantSprint Pro</string>
+    <string name="settings_pro_active">Pro 有効</string>
+    <string name="settings_pro_free">無料プラン</string>
+    <string name="settings_restore_purchases">購入を復元</string>
+    <string name="settings_pro_preview_title">Proプレビュー (QA / オフライン)</string>
+    <string name="settings_pro_preview_desc">オフライン評価用にPro権限をローカルで切り替え</string>
+    <string name="settings_cloud_sync_title">マルチテナント クラウド同期</string>
+    <string name="settings_sign_in_google">Googleでサインイン</string>
+    <string name="settings_sync_now">今すぐ同期</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_prefs_title">入力設定</string>
+    <string name="settings_auto_submit">完全一致で自動送信</string>
+    <string name="settings_haptics">キーパッド触覚フィードバック</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_theme_label">外観テーマ</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+
+    <string name="widget_title">QuantSprint デイリー 60s</string>
+    <string name="widget_description">毎日のストリークを維持し、ワンタップで60秒暗算スプリントを開始します。</string>
+    <string name="widget_launch_cta">60s開始</string>
+
+    <string name="shortcut_sprint_short">60sスプリント</string>
+    <string name="shortcut_sprint_long">60秒暗算スプリントを開始</string>
+    <string name="shortcut_fermi_short">フェルミツリー</string>
+    <string name="shortcut_fermi_long">フェルミ市場推計ツリーを開く</string>
+
+    <string name="cd_backspace">バックスペース</string>
+    <string name="cd_clear">入力をクリア</string>
+    <string name="cd_submit">回答を送信</string>
+    <string name="cd_sparkline">リアルタイム回答レイテンシースパークライン</string>
+    <string name="cd_fermi_canvas">インタラクティブフェルミツリーダイアグラム</string>
+</resources>

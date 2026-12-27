@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuantSprint</string>
+    <string name="nav_arena">एريना</string>
+    <string name="nav_fermi">फर्मि</string>
+    <string name="nav_lab">लैब</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <string name="arena_title">QuantSprint एريना</string>
+    <string name="arena_ready_subtitle" formatted="false">शून्य-विलंब मानसिक गणित, % डेल्टा और केस साइजिंग टर्मिनल</string>
+    <string name="arena_start_sprint">%1$ds स्प्रिंट शुरू करें</string>
+    <string name="arena_end_sprint">समाप्त</string>
+    <string name="arena_run_again">फिर से चलाएं</string>
+    <string name="arena_score_label">स्कोर</string>
+    <string name="arena_streak_label">स्ट्रीक</string>
+    <string name="arena_mean_ms_label">औसत</string>
+    <string name="arena_p95_ms_label">P95</string>
+    <string name="arena_accuracy_label">सटीकता</string>
+    <string name="arena_best_label">सर्वश्रेष्ठ 60s</string>
+    <string name="arena_target_hint">नीचे टैप करें · सटीक मिलान पर स्वतः सबमिट</string>
+    <string name="arena_debrief_title">स्प्रिंट डिbrief</string>
+    <string name="arena_weakest_bucket">अवरोध: %1$s</string>
+    <string name="arena_export_csv">CSV निर्यात करें</string>
+    <string name="arena_share_summary">सारांश साझा करें</string>
+    <string name="arena_open_lab">AI कोच</string>
+    <string name="arena_skip_question">छोड़ें</string>
+    <string name="arena_submit_answer">सबमिट करें</string>
+
+    <string name="mode_zetamac">Zetamac मिक्स</string>
+    <string name="mode_percentage" formatted="false">प्रतिशत डेल्टा Δ</string>
+    <string name="mode_compound">CAGR वृद्धि</string>
+    <string name="mode_fraction" formatted="false">भिन्न → %</string>
+    <string name="mode_case_mix">केस मिक्स</string>
+
+    <string name="duration_60s">60s</string>
+    <string name="duration_120s">120s</string>
+
+    <string name="tier_auto">ऑटो</string>
+    <string name="tier_standard">L1 मानक</string>
+    <string name="tier_analyst">L2 विश्लेषक</string>
+    <string name="tier_associate">L3 एसोसिएट</string>
+    <string name="tier_partner">L4 पार्टनर</string>
+
+    <string name="fermi_title">फर्मि साइजिंग ट्री</string>
+    <string name="fermi_subtitle">संरचित टॉप-डाउन और बॉटम-अप मार्केट एस्टीमेटर</string>
+    <string name="fermi_new_workbook">नया वर्कबुक</string>
+    <string name="fermi_template_top_down">टॉप-डाउन</string>
+    <string name="fermi_template_bottom_up">बॉटम-अप</string>
+    <string name="fermi_add_node">कारक जोड़ें</string>
+    <string name="fermi_save_workbook">ट्री सहेजें</string>
+    <string name="fermi_node_label">कारक नाम</string>
+    <string name="fermi_node_value">अनुमानित मान</string>
+    <string name="fermi_node_unit" formatted="false">इकाई (उदा. लोग, $, %)</string>
+    <string name="fermi_node_operator">ऑपरेटर</string>
+    <string name="fermi_delete_node">हटाएं</string>
+    <string name="fermi_final_estimate">निहित बाजार आकार</string>
+    <string name="fermi_unit_valid">इकाइयां संतुलित हैं</string>
+    <string name="fermi_pro_workbooks_notice">मुफ्त टियर में 1 सक्रिय वर्कबुक शामिल है। असीमित पेड़ों के लिए Pro में अपग्रेड करें।</string>
+
+    <string name="lab_title">Quant लैब और AI कोच</string>
+    <string name="lab_heatmap_title">ऑपरेशन विलंबता हीटमैप</string>
+    <string name="lab_ai_title">जेमिनी केस और अवरोध कोच</string>
+    <string name="lab_industry_hint">उद्योग (उदा. EV चार्जिंग, FinTech, विमानन)</string>
+    <string name="lab_generate_case">केस संकेत उत्पन्न करें</string>
+    <string name="lab_diagnose_speed">अवरोधों का निदान करें</string>
+    <string name="lab_load_into_fermi">फर्मि में लोड करें</string>
+    <string name="lab_exports_title">रिपोर्ट और डेटा पोर्टेबिलिटी</string>
+    <string name="lab_export_pdf">PDF तैयारी रिपोर्ट (Pro)</string>
+    <string name="lab_export_anki">Anki ड्रिल पैक (Pro)</string>
+    <string name="lab_export_json">JSON बैकअप</string>
+    <string name="lab_import_json">JSON पुनर्स्थापित करें</string>
+    <string name="lab_pro_locked">Pro टियर आवश्यक</string>
+
+    <string name="settings_title">टर्मिनल सेटिंग्स</string>
+    <string name="settings_pro_card_title">QuantSprint Pro</string>
+    <string name="settings_pro_active">Pro सक्रिय</string>
+    <string name="settings_pro_free">मुफ्त टियर</string>
+    <string name="settings_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="settings_pro_preview_title">Pro पूर्वावलोकन (QA / ऑफलाइन)</string>
+    <string name="settings_pro_preview_desc">ऑफ़लाइन मूल्यांकन के लिए Pro अधिकार स्थानीय रूप से टॉगल करें</string>
+    <string name="settings_cloud_sync_title">बहु-किरायेदार क्लाउड सिंक</string>
+    <string name="settings_sign_in_google">Google के साथ साइन इन करें</string>
+    <string name="settings_sync_now">अभी सिंक करें</string>
+    <string name="settings_sign_out">साइन आउट</string>
+    <string name="settings_prefs_title">उपकरण प्राथमिकताएं</string>
+    <string name="settings_auto_submit">सटीक मिलान पर स्वतः सबमिट</string>
+    <string name="settings_haptics">स्पर्शनीय कीपैड कंपन</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_theme_label">रूप-रंग</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति</string>
+
+    <string name="widget_title">QuantSprint दैनिक 60s</string>
+    <string name="widget_description">अपनी दैनिक स्ट्रीक को ट्रैक करें और एक टैप में 60 सेकंड का मानसिक गणित स्प्रिंट शुरू करें।</string>
+    <string name="widget_launch_cta">60s शुरू करें</string>
+
+    <string name="shortcut_sprint_short">60s स्प्रिंट</string>
+    <string name="shortcut_sprint_long">60 सेकंड मानसिक गणित स्प्रिंट शुरू करें</string>
+    <string name="shortcut_fermi_short">फर्मि ट्री</string>
+    <string name="shortcut_fermi_long">फर्मि बाजार आकार अनुमान ट्री खोलें</string>
+
+    <string name="cd_backspace">बैकस्पेस</string>
+    <string name="cd_clear">इनपुट साफ़ करें</string>
+    <string name="cd_submit">उत्तर सबमिट करें</string>
+    <string name="cd_sparkline">लाइవ్ प्रश्न प्रतिक्रिया विलंबता स्पार्कलाइन</string>
+    <string name="cd_fermi_canvas">इंटरैक्टिव फर्मि ट्री आरेख</string>
+</resources>

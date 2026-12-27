@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuantSprint</string>
+    <string name="nav_arena">아레나</string>
+    <string name="nav_fermi">페르미</string>
+    <string name="nav_lab">랩</string>
+    <string name="nav_settings">설정</string>
+
+    <string name="arena_title">QuantSprint 아레나</string>
+    <string name="arena_ready_subtitle" formatted="false">초고속 암산, % 델타 및 케이스 사이징 터미널</string>
+    <string name="arena_start_sprint">%1$ds 스프린트 시작</string>
+    <string name="arena_end_sprint">종료</string>
+    <string name="arena_run_again">다시 하기</string>
+    <string name="arena_score_label">점수</string>
+    <string name="arena_streak_label">연속</string>
+    <string name="arena_mean_ms_label">평균</string>
+    <string name="arena_p95_ms_label">P95</string>
+    <string name="arena_accuracy_label">정답률</string>
+    <string name="arena_best_label">최고 60s</string>
+    <string name="arena_target_hint">아래 키패드 터치 · 정답 시 자동 제출</string>
+    <string name="arena_debrief_title">스프린트 분석</string>
+    <string name="arena_weakest_bucket">병목 구간: %1$s</string>
+    <string name="arena_export_csv">CSV 내보내기</string>
+    <string name="arena_share_summary">결과 공유</string>
+    <string name="arena_open_lab">AI 코치</string>
+    <string name="arena_skip_question">건너뛰기</string>
+    <string name="arena_submit_answer">제출</string>
+
+    <string name="mode_zetamac">제타맥스 믹스</string>
+    <string name="mode_percentage" formatted="false">퍼센트 델타 Δ</string>
+    <string name="mode_compound">CAGR 성장률</string>
+    <string name="mode_fraction" formatted="false">분수 → %</string>
+    <string name="mode_case_mix">케이스 믹스</string>
+
+    <string name="duration_60s">60초</string>
+    <string name="duration_120s">120초</string>
+
+    <string name="tier_auto">자동</string>
+    <string name="tier_standard">L1 표준</string>
+    <string name="tier_analyst">L2 애널리스트</string>
+    <string name="tier_associate">L3 어소시에이트</string>
+    <string name="tier_partner">L4 파트너</string>
+
+    <string name="fermi_title">페르미 추정 트리</string>
+    <string name="fermi_subtitle">구조화된 탑다운 및 바텀업 시장 규모 추정</string>
+    <string name="fermi_new_workbook">새 워크북</string>
+    <string name="fermi_template_top_down">탑다운</string>
+    <string name="fermi_template_bottom_up">바텀업</string>
+    <string name="fermi_add_node">요소 추가</string>
+    <string name="fermi_save_workbook">트리 저장</string>
+    <string name="fermi_node_label">요소 이름</string>
+    <string name="fermi_node_value">예상 값</string>
+    <string name="fermi_node_unit" formatted="false">단위 (예: 명, $, %)</string>
+    <string name="fermi_node_operator">연산자</string>
+    <string name="fermi_delete_node">삭제</string>
+    <string name="fermi_final_estimate">추정 시장 규모</string>
+    <string name="fermi_unit_valid">단위 균형 일치</string>
+    <string name="fermi_pro_workbooks_notice">무료 플랜은 1개의 활성 워크북을 지원합니다. 무제한 트리를 위해 Pro로 업그레이드하세요.</string>
+
+    <string name="lab_title">Quant 랩 및 AI 코치</string>
+    <string name="lab_heatmap_title">연산 지연 시간 히트맵</string>
+    <string name="lab_ai_title">제미나이 케이스 및 병목 코치</string>
+    <string name="lab_industry_hint">산업 (예: EV 충전, 핀테크, 항공)</string>
+    <string name="lab_generate_case">케이스 생성</string>
+    <string name="lab_diagnose_speed">병목 진단</string>
+    <string name="lab_load_into_fermi">페르미로 불러오기</string>
+    <string name="lab_exports_title">보고서 및 데이터 내보내기</string>
+    <string name="lab_export_pdf">PDF 준비 보고서 (Pro)</string>
+    <string name="lab_export_anki">Anki 드릴 팩 (Pro)</string>
+    <string name="lab_export_json">JSON 백업</string>
+    <string name="lab_import_json">JSON 복원</string>
+    <string name="lab_pro_locked">Pro 플랜 필요</string>
+
+    <string name="settings_title">터미널 설정</string>
+    <string name="settings_pro_card_title">QuantSprint Pro</string>
+    <string name="settings_pro_active">Pro 활성화됨</string>
+    <string name="settings_pro_free">무료 플랜</string>
+    <string name="settings_restore_purchases">구매 복원</string>
+    <string name="settings_pro_preview_title">Pro 미리보기 (QA / 오프라인)</string>
+    <string name="settings_pro_preview_desc">오프라인 평가를 위해 로컬에서 Pro 권한 전환</string>
+    <string name="settings_cloud_sync_title">멀티 테넌트 클라우드 동기화</string>
+    <string name="settings_sign_in_google">Google로 로그인</string>
+    <string name="settings_sync_now">지금 동기화</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_prefs_title">입력 환경설정</string>
+    <string name="settings_auto_submit">정답 일치 시 자동 제출</string>
+    <string name="settings_haptics">키패드 햅틱 피드백</string>
+    <string name="settings_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="settings_theme_label">화면 테마</string>
+    <string name="settings_privacy_policy">개인정보 처리방침</string>
+
+    <string name="widget_title">QuantSprint 데일리 60s</string>
+    <string name="widget_description">일일 연속 기록을 유지하고 탭 한 번으로 60초 암산 스프린트를 시작하세요.</string>
+    <string name="widget_launch_cta">60초 시작</string>
+
+    <string name="shortcut_sprint_short">60초 스프린트</string>
+    <string name="shortcut_sprint_long">60초 암산 스프린트 시작</string>
+    <string name="shortcut_fermi_short">페르미 트리</string>
+    <string name="shortcut_fermi_long">페르미 시장 규모 추정 트리 열기</string>
+
+    <string name="cd_backspace">백스페이스</string>
+    <string name="cd_clear">입력 지우기</string>
+    <string name="cd_submit">답안 제출</string>
+    <string name="cd_sparkline">실시간 문항별 지연 시간 스파크라인</string>
+    <string name="cd_fermi_canvas">인터랙티브 페르미 트리 다이어그램</string>
+</resources>

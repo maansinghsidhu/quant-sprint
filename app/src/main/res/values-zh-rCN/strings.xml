@@ -27,9 +27,9 @@
     <string name="arena_submit_answer">提交</string>
 
     <string name="mode_zetamac">Zetamac 混合</string>
-    <string name="mode_percentage">百分比变化 Δ</string>
+    <string name="mode_percentage" formatted="false">百分比变化 Δ</string>
     <string name="mode_compound">复合年增长率</string>
-    <string name="mode_fraction">分数 → %</string>
+    <string name="mode_fraction" formatted="false">分数 → %</string>
     <string name="mode_case_mix">案例混合</string>
 
     <string name="duration_60s">60秒</string>
@@ -50,7 +50,7 @@
     <string name="fermi_save_workbook">保存估算树</string>
     <string name="fermi_node_label">因子名称</string>
     <string name="fermi_node_value">估算数值</string>
-    <string name="fermi_node_unit">单位 (如: 人, $, %)</string>
+    <string name="fermi_node_unit" formatted="false">单位 (如: 人, $, %)</string>
     <string name="fermi_node_operator">运算符</string>
     <string name="fermi_delete_node">移除</string>
     <string name="fermi_final_estimate">隐含市场规模</string>

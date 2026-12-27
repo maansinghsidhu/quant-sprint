@@ -1,0 +1,21 @@
+Train consulting mental math, percentage deltas, CAGR, and Fermi market sizing with zero lag and zero ads.
+
+QuantSprint is engineered as a Swiss Financial Terminal for management consulting case interviews, trading desk math tests, and high-speed quantitative recall.
+
+CORE FEATURES (100% OFFLINE & AD-FREE)
+• Zero-Chrome Rapid-Fire Keypad Arena: Custom tactile numeric keypad eliminates clunky system keyboard latency during timed 60s and 120s sprints.
+• Live Latency Sparkline: Real-time response time telemetry (ms) with 2,000 ms target hairline and instant exact-match auto-submit.
+• 5 Drill Engines & Adaptive Buckets: Zetamac arithmetic (+, −, ×, ÷), Percentage Delta Δ%, Compound Growth (CAGR & Rule of 72), Fractions to %, and Case Mix across L1–L4 difficulty tiers.
+• Interactive Fermi Sizing Workbench: Build top-down and bottom-up market-sizing trees with live unit-algebra validation and interactive factor node diagrams.
+• Home Screen 2×2 Glance Widget: Track your daily streak and best 60s score, or launch directly into a live 60s sprint in one tap.
+• Clean Portability: Export drill sessions to CSV or plain-text summaries anytime.
+
+QUANTSPRINT PRO (OPTIONAL UPGRADE)
+• Gemini 2.5 Flash Case & Bottleneck Coach: Generate custom industry Fermi scenarios and diagnose exact operation/number-range bottlenecks.
+• Multi-Device Cloud Sync: Optional Google sign-in syncing drills and Fermi trees securely across devices.
+• Branded PDF Readiness Reports & Anki Drill Packs: Export polished A4 readiness reports and spaced-repetition Anki TSV decks.
+• Unlimited Saved Fermi Workbooks & Full Latency Heatmap.
+
+PRIVACY PROMISE
+Zero ads, zero trackers, and zero forced login. Core mental math and Fermi sizing work 100% offline.
+Privacy Policy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#quant-sprint
