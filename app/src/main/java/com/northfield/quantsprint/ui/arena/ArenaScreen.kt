@@ -257,8 +257,8 @@ private fun ArenaActiveContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         // Minimal Zero-Chrome Header Bar
         Row(
@@ -266,7 +266,7 @@ private fun ArenaActiveContent(
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(10.dp))
                 .border(1.dp, palette.hairline, RoundedCornerShape(10.dp))
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(horizontal = 12.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -289,7 +289,10 @@ private fun ArenaActiveContent(
             }
         }
 
-        LatencySparklineCanvas(attempts = arena.attempts)
+        LatencySparklineCanvas(
+            attempts = arena.attempts,
+            chartHeight = 32.dp,
+        )
 
         // Central Prompt + Tabular Input Display
         Column(
@@ -298,7 +301,8 @@ private fun ArenaActiveContent(
                 .weight(1f)
                 .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
                 .border(1.dp, palette.hairline, RoundedCornerShape(12.dp))
-                .padding(16.dp),
+                .verticalScroll(rememberScrollState())
+                .padding(10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
@@ -308,26 +312,26 @@ private fun ArenaActiveContent(
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = prompt.promptText,
-                    style = tabularMonoStyle(34, FontWeight.Bold),
+                    style = tabularMonoStyle(28, FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.testTag("sprint_prompt"),
                 )
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 Box(
                     modifier = Modifier
                         .fillMaxWidth(0.78f)
                         .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(10.dp))
                         .border(1.5.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(10.dp))
-                        .padding(vertical = 10.dp, horizontal = 14.dp),
+                        .padding(vertical = 8.dp, horizontal = 14.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = arena.currentInput.ifEmpty { "—" },
-                        style = tabularMonoStyle(28, FontWeight.Bold),
+                        style = tabularMonoStyle(24, FontWeight.Bold),
                         color = if (arena.currentInput.isEmpty()) {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         } else {
@@ -336,7 +340,7 @@ private fun ArenaActiveContent(
                         modifier = Modifier.testTag("sprint_input"),
                     )
                 }
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = stringResource(R.string.arena_target_hint),
                     style = MaterialTheme.typography.labelSmall,

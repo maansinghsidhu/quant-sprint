@@ -119,7 +119,7 @@ class QuantSprintUiTest {
         }
 
         composeRule.onNodeWithTag("btn_start_sprint").performScrollTo().assertIsDisplayed().performClick()
-        composeRule.onNodeWithTag("sprint_prompt").assertIsDisplayed()
+        composeRule.onNodeWithTag("sprint_prompt").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("key_1").assertIsDisplayed().performClick()
         composeRule.onNodeWithTag("btn_end_sprint").performClick()
 

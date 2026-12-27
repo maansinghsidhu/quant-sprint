@@ -151,7 +151,7 @@ private fun KeyCap(
 
     Box(
         modifier = modifier
-            .heightIn(min = 52.dp)
+            .heightIn(min = 48.dp)
             .clip(shape)
             .background(containerColor, shape)
             .border(1.dp, palette.hairline, shape)
@@ -162,7 +162,7 @@ private fun KeyCap(
                 }
             }
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(vertical = 10.dp, horizontal = 4.dp),
+            .padding(vertical = 6.dp, horizontal = 4.dp),
         contentAlignment = Alignment.Center,
     ) {
         // Swiss corner registration tick drawn on Canvas
