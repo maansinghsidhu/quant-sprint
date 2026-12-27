@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">QuantSprint</string>
     <string name="nav_arena">竞技场</string>
@@ -7,7 +7,7 @@
     <string name="nav_settings">设置</string>
 
     <string name="arena_title">QuantSprint 竞技场</string>
-    <string name="arena_ready_subtitle">零延迟心算、% 增长率与案例估算终端</string>
+    <string name="arena_ready_subtitle" formatted="false">零延迟心算、% 增长率与案例估算终端</string>
     <string name="arena_start_sprint">开始 %1$ds 冲刺</string>
     <string name="arena_end_sprint">结束</string>
     <string name="arena_run_again">再来一次</string>

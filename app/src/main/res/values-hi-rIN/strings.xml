@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">QuantSprint</string>
     <string name="nav_arena">एريना</string>
@@ -7,7 +7,7 @@
     <string name="nav_settings">सेटिंग्स</string>
 
     <string name="arena_title">QuantSprint एريना</string>
-    <string name="arena_ready_subtitle">शून्य-विलंब मानसिक गणित, % डेल्टा और केस साइजिंग टर्मिनल</string>
+    <string name="arena_ready_subtitle" formatted="false">शून्य-विलंब मानसिक गणित, % डेल्टा और केस साइजिंग टर्मिनल</string>
     <string name="arena_start_sprint">%1$ds स्प्रिंट शुरू करें</string>
     <string name="arena_end_sprint">समाप्त</string>
     <string name="arena_run_again">फिर से चलाएं</string>

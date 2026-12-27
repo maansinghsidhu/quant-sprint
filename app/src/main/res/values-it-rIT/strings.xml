@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">QuantSprint</string>
     <string name="nav_arena">Arena</string>
@@ -7,7 +7,7 @@
     <string name="nav_settings">Impostazioni</string>
 
     <string name="arena_title">QuantSprint Arena</string>
-    <string name="arena_ready_subtitle">Calcolo mentale ultrarapido, delta % e terminale di casi</string>
+    <string name="arena_ready_subtitle" formatted="false">Calcolo mentale ultrarapido, delta % e terminale di casi</string>
     <string name="arena_start_sprint">Avvia sprint %1$ds</string>
     <string name="arena_end_sprint">Fine</string>
     <string name="arena_run_again">Ripeti</string>
